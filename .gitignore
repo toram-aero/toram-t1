@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+# Solver output and large intermediate files (publish via Zenodo instead)
+*.cgns
+*.su2
+*.msh
+*.plt
+*.szplt
+*.dat.bak
+restart*
+history*.csv
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
