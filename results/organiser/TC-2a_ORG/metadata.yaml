@@ -18,4 +18,4 @@ grids:
 convergence:
   criterion: change of CD < 0.5 counts over 1000 iterations, constant alpha
   averaging: mean of the last 1000 iterations
-notes: sections are bin-averaged reduced data (see tools/export_organiser.py); skin friction and span loading to be added
+notes: sections are bin-averaged reduced data (see tools/export_organiser.py); RANS fine grids include Cf_x; spanload.csv gives the pressure normal-force coefficient c_n in the column cl_local (axial force neglected) - coarse and medium span loading is affected by strip-sampling noise, use the fine grid

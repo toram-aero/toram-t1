@@ -18,4 +18,4 @@ grids:
 convergence:
   criterion: SU2 Cauchy criterion on CL and CD (500 iterations, eps 1e-6); coarse: final iterate
   averaging: final iterate
-notes: sections are bin-averaged reduced data (see tools/export_organiser.py); skin friction and span loading to be added
+notes: sections are bin-averaged reduced data (see tools/export_organiser.py); RANS fine grids include Cf_x; spanload.csv gives the pressure normal-force coefficient c_n in the column cl_local (axial force neglected) - coarse and medium span loading is affected by strip-sampling noise, use the fine grid

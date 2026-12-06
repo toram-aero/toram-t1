@@ -3,6 +3,10 @@
 All versions v0.x are public previews open for comment; v1.0 will be frozen and never modified.
 
 ## v0.3.1 — December 2026 (release accompanying the first paper)
+- 7 Dec 2026: RANS organiser data completed with `workflow/rans/extract_rans.py` (run on TRUBA): fine-grid C_f,x at
+  the eight stations, span loading and convergence histories for TC-2a and TC-2b on all grids, y+ statistics and a
+  reversed-flow check (no C_f,x < 0 on the upper surface between 2 % and 98 % chord at any station);
+  `postprocessing/rans_extract/`, figure `docs/figures/RANS_spanload_Cf_history.png`.
 - Geometry: belly fairing re-centred on the wing lower surface so that the wing meets the fairing at its widest
   section (removes a grazing intersection found by the boundary-layer grid generator in v0.3). Wing, twist and tails
   unchanged. WB 303.16 m³ / 578.1 m², WBT 312.14 m³ / 654.5 m² (B-rep).
