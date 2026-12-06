@@ -1,0 +1,4 @@
+case,config,grid_level,n_cells,n_surface_faces,mach,re_mac,cl_target,alpha_deg,cl,cd,cd_pressure,cd_friction,cmy,cd_induced_farfield,notes
+EUL,WB,coarse,1579209,217900,0.78,,0.5,0.7992,0.5,0.000598,,,-0.1207,,"Euler; near-field CD INVALID (below induced-drag bound), do not use; Trefftz 69.4-69.9 counts (x = 45-50 m)"
+EUL,WB,medium,5164168,493200,0.78,,0.5,0.7677,0.5,0.001867,,,-0.1203,,"Euler; near-field CD INVALID (below induced-drag bound), do not use; Trefftz 68.7-69.9 counts (x = 45-50 m)"
+EUL,WB,fine,17191923,1091000,0.78,,0.5,0.7259,0.5,0.003143,,,-0.1208,0.00725,"Euler; near-field CD INVALID (below induced-drag bound), do not use; Trefftz lower bound extrapolated to x = 40.5 m"

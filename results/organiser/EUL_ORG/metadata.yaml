@@ -1,0 +1,21 @@
+# Organiser solution of the first TORAM-T1 paper (TRUBA, December 2026)
+case: EUL
+geometry_version: v0.3.1
+configuration: WB
+participant_id: ORG
+organisation: TORAM Aero organiser
+contact: ''
+consent_to_publish: true
+solver:
+  name: SU2
+  version: 8.1.0
+  equations: Euler
+  turbulence_model: none
+  convective_scheme: JST, implicit, multigrid
+grids:
+  generator: Gmsh 4.13.1 with workflow/ scripts of this repository
+  cells: 1.58M / 5.16M / 17.19M tetrahedra (half model)
+convergence:
+  criterion: density residual about 1e-10
+  averaging: last iterate
+notes: sections are bin-averaged reduced data (see tools/export_organiser.py); skin friction and span loading to be added

@@ -1,0 +1,4 @@
+case,config,grid_level,n_cells,n_surface_faces,mach,re_mac,cl_target,alpha_deg,cl,cd,cd_pressure,cd_friction,cmy,cd_induced_farfield,notes
+TC-2a,WB,coarse,7630000,233700,0.78,5000000.0,0.5,1.1715,0.5,0.033831,,,-0.08181,,RANS-SA fully turbulent; mean of last 1000 iterations
+TC-2a,WB,medium,23450000,519800,0.78,5000000.0,0.5,1.1009,0.5,0.03119,,,-0.09193,,RANS-SA fully turbulent; mean of last 1000 iterations
+TC-2a,WB,fine,77830000,1200000,0.78,5000000.0,0.5,1.1171,0.5,0.029814,,,-0.09126,,RANS-SA fully turbulent; mean of last 1000 iterations

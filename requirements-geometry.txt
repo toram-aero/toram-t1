@@ -1,0 +1,6 @@
+# Geometry generation (scripts/geometry/build_toram_t1.py), tested 3 Dec 2026, Python 3.13, Linux x86-64
+cadquery==2.8.0
+cadquery-ocp==7.9.3.1.1
+numpy==2.5.3
+scipy==1.18.1
+AeroSandbox==4.2.10   # vortex-lattice twist study of earlier previews (wb_v03.py)

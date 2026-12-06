@@ -1,0 +1,6 @@
+# Post-processing, templates and tools (tested 6 Dec 2026, Python 3.13, Linux x86-64)
+numpy==2.5.3
+matplotlib==3.11.2
+gmsh==4.15.2          # geometry sections and STL export (pip wheel)
+trimesh==5.2.2        # STL checks
+scipy==1.18.1         # validation/onera_m6 and m6 iso-bar plots (not needed on TRUBA)

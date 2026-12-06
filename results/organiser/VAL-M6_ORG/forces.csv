@@ -1,0 +1,4 @@
+case,config,grid_level,n_cells,n_surface_faces,mach,re_mac,cl_target,alpha_deg,cl,cd,cd_pressure,cd_friction,cmy,cd_induced_farfield,notes
+VAL-M6,wing,coarse,3960000,,0.8395,11720000.0,,3.06,0.283359,0.022463,,,-0.2104,,ONERA M6 test 2308; full-span grid; alpha fixed; RANS-SA
+VAL-M6,wing,medium,12160000,,0.8395,11720000.0,,3.06,0.2825124,0.020434,,,-0.2082,,ONERA M6 test 2308; full-span grid; alpha fixed; RANS-SA
+VAL-M6,wing,fine,38350000,,0.8395,11720000.0,,3.06,0.2801624,0.019314,,,-0.2048,,ONERA M6 test 2308; full-span grid; alpha fixed; RANS-SA
