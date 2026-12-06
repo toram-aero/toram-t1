@@ -10,7 +10,7 @@ Known limitations of the reduced data (documented, not corrected):
   * Encoded files store Cp = -1.5 + 2.5 q/4095, i.e. Cp is clipped to [-1.5, 1.0]; the stagnation value at M 0.78
     (about 1.16) is therefore clipped in the first bin. The TC-2a medium file stores Cp directly (not clipped).
   * Bin averaging over a 0.07 m wide strip smooths shocks slightly; isolated outliers from strip sampling may occur.
-  * Skin friction and span loading of the RANS solutions are not contained in the reduced data (to be added).
+  * RANS skin friction (fine grids), span loading and histories come from workflow/rans/extract_rans.py (added below).
 Usage: python tools/export_organiser.py   (writes results/organiser/)"""
 import csv, json, math, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -127,6 +127,42 @@ for case, (cfg, eq, tm, sch, cells, crit, avg) in META.items():
         f"solver:\n  name: SU2\n  version: 8.1.0\n  equations: {eq}\n  turbulence_model: {tm}\n  convective_scheme: {sch}\n"
         f"grids:\n  generator: Gmsh 4.13.1 with workflow/ scripts of this repository\n  cells: {cells}\n"
         f"convergence:\n  criterion: {crit}\n  averaging: {avg}\n"
-        f"notes: sections are bin-averaged reduced data (see tools/export_organiser.py); skin friction and span loading to be added\n")
+        f"notes: sections are bin-averaged reduced data (see tools/export_organiser.py); RANS fine grids include Cf_x; spanload.csv gives the pressure normal-force coefficient c_n in the column cl_local (axial force neglected) - coarse and medium span loading is affected by strip-sampling noise, use the fine grid\n")
 (OUT / "forces.csv").unlink()
 print("case folders:", sorted(p.name for p in OUT.iterdir() if p.is_dir()))
+
+# ---------------- RANS data extracted on TRUBA with workflow/rans/extract_rans.py (7 Dec 2026):
+# fine-grid sections with Cp and Cf_x, span loading (all grids), convergence histories (all grids, every 100th iteration).
+# Packed by the cluster job (S: 'bin:Cp*1e4:Cf_x*1e5'; L: 'eta:c_n:c_n c/MAC'; H: 'iter:alpha:CL:CD:CMy:log10 res:part');
+# transfer verified with a SHA-256 checksum of the packed lines.
+RX = PP / "rans_extract"
+def packed(prefix):
+    for fn in sorted(RX.glob("packed_*.txt")):
+        for ln in fn.read_text().splitlines():
+            if ln.startswith(prefix + " "): yield ln.split(" ")
+sec_new = {}
+for p in packed("S"):
+    lab, eta, s = p[1], float(p[2]), "upper" if p[3] == "u" else "lower"
+    for t in p[4:]:
+        i, cp, cf = (int(v) for v in t.split(":"))
+        sec_new.setdefault(lab, []).append((eta, s, round(xm[i], 5), cp / 1e4, cf / 1e5))
+for lab, rows in sec_new.items():                       # replace the fine-grid Cp-only rows by Cp + Cf_x rows
+    case, grid = lab.rsplit("_", 1); f = OUT / f"{case}_ORG" / "sections.csv"
+    old = [r for r in csv.reader(open(f))][1:]
+    with open(f, "w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["case", "config", "grid_level", "eta", "surface", "x_c", "cp", "cf_x"])
+        w.writerows([r for r in old if r[2] != grid])
+        w.writerows([[case, "WB", grid, f"{e:.2f}", s, x, cp, cf] for e, s, x, cp, cf in rows])
+span = {}
+for p in packed("L"):
+    case, grid = p[1].rsplit("_", 1)
+    span.setdefault(case, []).extend([[case, "WB", grid] + t.split(":") for t in p[2:]])
+for case, rows in span.items():
+    with open(OUT / f"{case}_ORG" / "spanload.csv", "w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["case", "config", "grid_level", "eta", "cl_local", "cl_c_over_cref"]); w.writerows(rows)
+for p in packed("H"):
+    case, grid = p[1].rsplit("_", 1)
+    with open(OUT / f"{case}_ORG" / f"history_{grid}.csv", "w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["iteration", "alpha_deg", "cl", "cd", "cmy", "res_rho_log10", "part"])
+        w.writerows([t.split(":") for t in p[2:]])
+print("RANS extract added:", sorted(sec_new), sorted(span))

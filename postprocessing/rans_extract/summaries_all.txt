@@ -1,0 +1,28 @@
+# Output of workflow/rans/extract_rans.py on TRUBA, 7 Dec 2026 (condensed; per-station lines identical in form for all cases)
+# Upper-surface points with Cf_x < 0 between 2 % and 98 % chord: 0 at all eight stations (eta 0.15 ... 0.95) for all six grids.
+# Section chords from the planform definition: 5.706 / 4.795 / 3.883 / 3.202 / 2.627 / 2.052 / 1.668 / 1.476 m.
+
+TC-2a_coarse  surface points 116864; wing points |y|>1.8 m 58681, Cf_x<0: 56
+  Cf_x<0 by eta [0.1-0.20]:0 [0.2-0.40]:2 [0.4-0.60]:0 [0.6-0.80]:0 [0.8-0.90]:0 [0.9-1.01]:54; x/c quantiles 5/50/95 %: 0.008 0.018 0.037
+  y+ (|y|>2.2 m): median 1.724 p95 2.409 max 2.914
+  history parts: 7137032 (4015 rows); last 1000 iterations mean: alpha 1.1715 CL 0.50001 CD 0.0338314 CMy -0.08181
+TC-2a_medium  surface points 259901; wing points 132915, Cf_x<0: 108
+  Cf_x<0 by eta [0.1-0.20]:10 [0.2-0.40]:2 [0.4-0.60]:0 [0.6-0.80]:0 [0.8-0.90]:0 [0.9-1.01]:96; x/c quantiles: 0.007 0.018 0.900
+  y+ median 1.170 p95 1.653 max 1.974
+  history parts: 7137074 (2160), 7138241 (2629); last 1000 mean: alpha 1.1009 CL 0.50003 CD 0.0311903 CMy -0.09192
+TC-2a_fine    surface points 600610; wing points 310038, Cf_x<0: 261
+  Cf_x<0 by eta [0.1-0.20]:86 [0.2-0.40]:4 [0.4-0.60]:0 [0.6-0.80]:0 [0.8-0.90]:0 [0.9-1.01]:171; x/c quantiles: 0.007 0.024 0.998
+  y+ median 0.773 p95 1.106 max 1.285
+  history parts: 7138344 (1079), 7138345 (1470), 7140164 (2079); last 1000 mean: alpha 1.1171 CL 0.49992 CD 0.0298145 CMy -0.09126
+TC-2b_coarse  surface points 116033; wing points 58947, Cf_x<0: 44
+  Cf_x<0 by eta [0.1-0.20]:0 [0.2-0.40]:2 [0.4-0.60]:0 [0.6-0.80]:0 [0.8-0.90]:0 [0.9-1.01]:42; x/c quantiles: 0.008 0.016 0.029
+  y+ median 1.553 p95 2.092 max 2.356
+  history parts: 7144673 (3096), 7144674 (1677); last 1000 mean: alpha 1.0992 CL 0.50003 CD 0.0317378 CMy -0.08590
+TC-2b_medium  surface points 259478; wing points 132523, Cf_x<0: 90
+  Cf_x<0 by eta [0.1-0.20]:2 [0.2-0.40]:2 [0.4-0.60]:0 [0.6-0.80]:0 [0.8-0.90]:0 [0.9-1.01]:86; x/c quantiles: 0.007 0.016 0.035
+  y+ median 1.047 p95 1.410 max 1.577
+  history parts: 7144675 (1639), 7144676 (2573), 7144677 (2986), 7147762 (1981); last 1000 mean: alpha 1.0145 CL 0.50008 CD 0.0287728 CMy -0.09750
+TC-2b_fine    surface points 596679; wing points 306112, Cf_x<0: 229
+  Cf_x<0 by eta [0.1-0.20]:64 [0.2-0.40]:4 [0.4-0.60]:0 [0.6-0.80]:0 [0.8-0.90]:0 [0.9-1.01]:161; x/c quantiles: 0.007 0.020 0.998
+  y+ median 0.694 p95 0.935 max 1.053
+  history parts: 7144678 (1606), 7144679 (2001), 7144680 (1876), 7144681 (1824), 7147763 (1865); last 1000 mean: alpha 1.0141 CL 0.49994 CD 0.0272512 CMy -0.10017
