@@ -1,35 +1,85 @@
-# TORAM-T1
+# TORAM-T1 — open reference configuration for transport-aircraft aerodynamics
 
-**TORAM Aero — Türkiye Open Reference Aircraft Model**
-*Türkiye Ortak Referans Araştırma Modeli*
+**TORAM Aero** (Türkiye Open Reference Aircraft Model / Türkiye Ortak Referans Araştırma Modeli) is an open-access
+programme that defines reference configurations for computational and experimental transport-aircraft aerodynamics.
+**TORAM-T1** is its first model: a 120-seat, 2+2 single-aisle aircraft with a cruise Mach number of 0.78, a design lift
+coefficient of 0.50 at FL350 and a 35 m span.
 
-Open-access aerodynamic research and validation platform for transport aircraft.
+> **Status: v0.3.1 public preview — not frozen.** All test cases, templates and data formats in this repository are
+> **proposals**. This release is only a starting point for a community-wide project: institutions, universities,
+> research teams, institutes and industry are invited to propose any change, addition or removal of measurements,
+> simulations and documentation (open an issue). After a Request-for-Comments period v1.0 will be frozen.
 
-> **Status: pre-release, under development (private).**
-> No geometry, data or results have been released yet. The first public version will be
-> **TORAM-T1 v0.1 — Public Preview** (not frozen; open for comments).
+![TORAM-T1 v0.3.1](docs/figures/TORAM-T1_v0.3.1_3view.png)
 
-## Planned content of v0.1
+## Contents
 
 | Folder | Content |
 |---|---|
-| `geometry/` | Parametric OpenVSP model, STEP/IGES/STL exports, airfoil coordinates at control sections |
-| `docs/` | Geometry definition (reference frame, Sref, MAC, moment reference point) |
-| `cases/` | Benchmark test case definitions (TC-0 … TC-3) |
-| `results/baseline/` | Demonstration results with reproduction scripts |
-| `templates/` | Result submission templates |
-| `scripts/` | Geometry generation, analysis and post-processing scripts |
+| `geometry/` | STEP (WB, WBT, WB half model) and STL (WB, WBT) of v0.3.1; reference quantities and quality checks (`toram_t1_v0.3.1_reference.json`) |
+| `scripts/geometry/` | parametric geometry generator (CadQuery/OpenCASCADE), section definitions, STEP→STL export |
+| `testcases/` | benchmark test cases TC-0 … TC-3 with free-stream conditions (`TEST_CASES.md`) |
+| `templates/` | result templates, proposal v0.1 (`forces.csv`, `sections.csv`, `spanload.csv`, `history.csv`, `metadata.yaml`) |
+| `results/organiser/` | organiser solutions in the template format: ONERA M6 RANS verification, Euler and RANS (TC-2a, TC-2b) on three grids each, grid-convergence summary |
+| `workflow/` | open-source CFD workflow: Euler and hybrid RANS grid generators (Gmsh), SU2 8.1.0 configuration generators, batch scripts for the TRUBA cluster, Trefftz-plane induced drag, flow-field slices |
+| `validation/onera_m6/` | Euler verification of the chain on the ONERA M6 wing |
+| `postprocessing/` | scripts and reduced data that reproduce the figures and numbers of the first paper |
+| `tools/` | `check_submission.py` (template checker), `gci.py` (grid convergence index), `export_organiser.py` |
+| `docs/` | figures, literature-search log, class-selection analysis (`class_selection/mcda_class_selection.py`) |
 
-Large files (fine CAD, meshes) will be distributed through Zenodo, not stored in this repository.
+## Reference quantities
 
-## Coordinator
+| Quantity | Value |
+|---|---|
+| Reference area / span / aspect ratio | 112.0 m² / 35.0 m / 10.94 |
+| Mean aerodynamic chord (spanwise position) | 3.584 m (y = 7.000 m) |
+| Moment reference point | x = 18.870 m, y = 0, z = 0 |
+| Sweep (leading edge / quarter chord) | 27.53° / 25.0° |
+| Fuselage length; section | 40.5 m; 3.01 m × 3.35 m |
+| Coordinate system | origin at the nose, x aft, y starboard, z up; metres; 1-g cruise shape |
 
-Hooman Amiri — Sivas University of Science and Technology, Türkiye
+B-rep volumes and wetted areas: WB 303.16 m³ / 578.1 m², WBT 312.14 m³ / 654.5 m². The STL triangulations are
+watertight; their volumes differ from the B-rep values by less than 0.6 %.
 
-## License
+## Organiser solutions (design point, wing–body, M = 0.78, C_L = 0.500)
 
-To be decided before the first public release.
+| Case | Grids | C_D fine grid | C_D extrapolated | GCI (fine) |
+|---|---|---|---|---|
+| Euler (half model) | 1.58 / 5.16 / 17.19 M tetrahedra | near-field C_D not valid; Trefftz C_Di ≥ 72.5 counts | — | — |
+| TC-2a, Re = 5 × 10⁶, SA | 7.63 / 23.45 / 77.83 M cells | 298.1 counts | 285.7 counts | 5.2 % |
+| TC-2b, Re = 21.95 × 10⁶, SA | 8.73 / 27.56 / 90.42 M cells | 272.5 counts | 257.9 counts | 6.7 % |
 
-## Citation
+Solver SU2 8.1.0, grids generated with Gmsh, computed on TRUBA. The section data are bin-averaged reduced data
+(see `tools/export_organiser.py` for the extraction and its limitations). Participants are encouraged to compute
+the test cases with their own grids **before** comparing with these solutions.
 
-A DOI will be issued via Zenodo at the first public release. See `CITATION.cff`.
+## Quick start
+
+```bash
+pip install -r requirements.txt
+python tools/check_submission.py results/organiser/TC-2a_ORG      # check a result folder
+python tools/gci.py 77.83e6 23.45e6 7.63e6 298.14 311.90 338.31     # GCI of the TC-2a drag
+cd postprocessing/tc2b && python tc2b_plots.py                      # reproduce a paper figure
+```
+
+Running the CFD workflow on TRUBA (or another Slurm cluster): see `workflow/truba/README_TRUBA.md`. In the batch
+scripts replace `USERNAME_HERE` by your Slurm account. Grids of 8–90 million cells are generated by the scripts and
+are not stored in the repository.
+
+## Contributing results
+
+1. Register your interest (issue) and receive a participant ID.
+2. Compute a test case of `testcases/TEST_CASES.md`.
+3. Fill the templates and run `tools/check_submission.py`.
+4. Submit the folder (pull request or e-mail). Results are published only with your consent.
+
+## Licences and citation
+
+* Code: MIT (`LICENSE`). Geometry, data, figures and documents: CC BY 4.0 (`LICENSE-DATA.md`).
+* Only public, non-confidential inputs are used.
+* Cite the release (`CITATION.cff`, Zenodo DOI to be added) and the defining paper (in preparation).
+
+## Acknowledgement
+
+The numerical calculations of the organiser solutions were performed at TÜBİTAK ULAKBİM, High Performance and Grid
+Computing Center (TRUBA resources).

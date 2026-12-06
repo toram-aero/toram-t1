@@ -1,0 +1,21 @@
+# Organiser solution of the first TORAM-T1 paper (TRUBA, December 2026)
+case: VAL-M6
+geometry_version: n/a (ONERA M6, AGARD AR-138)
+configuration: wing
+participant_id: ORG
+organisation: TORAM Aero organiser
+contact: ''
+consent_to_publish: true
+solver:
+  name: SU2
+  version: 8.1.0
+  equations: RANS
+  turbulence_model: Spalart-Allmaras (standard), fully turbulent
+  convective_scheme: Roe, MUSCL (first-order start)
+grids:
+  generator: Gmsh 4.13.1 with workflow/ scripts of this repository
+  cells: 3.96M / 12.16M / 38.35M (full span)
+convergence:
+  criterion: SU2 Cauchy criterion on CL and CD (500 iterations, eps 1e-6); coarse: final iterate
+  averaging: final iterate
+notes: sections are bin-averaged reduced data (see tools/export_organiser.py); skin friction and span loading to be added

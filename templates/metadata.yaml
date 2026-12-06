@@ -1,0 +1,31 @@
+# TORAM-T1 result metadata - template proposal v0.1 (all fields open to revision through the RFC process)
+case: TC-2a                      # TC-0, TC-1, TC-2a, TC-2b, TC-3, ...
+geometry_version: v0.3.1
+configuration: WB                # WB, WBT, ...
+participant_id: ""               # short code assigned at registration
+organisation: ""                 # may be left empty for anonymous comparison
+contact: ""
+consent_to_publish: false        # results are published only with consent
+solver:
+  name: ""
+  version: ""
+  equations: RANS                # Euler, RANS, LES, panel, VLM, ...
+  turbulence_model: ""           # e.g. SA (standard, fully turbulent)
+  transition: fully turbulent
+  convective_scheme: ""
+  order: ""
+grids:
+  generator: ""
+  type: ""                       # hybrid unstructured, structured multiblock, ...
+  half_model: true
+  levels: [coarse, medium, fine]
+  n_cells: []                    # same order as levels
+  first_cell_height_m: []
+  yplus_median_fine: null
+  yplus_p95_fine: null
+convergence:
+  criterion: ""                  # e.g. change of CD < 0.5 counts over 1000 iterations
+  averaging: ""                  # e.g. mean of the last 1000 iterations
+  residual_drop_orders: null
+fixed_cl: true
+notes: ""

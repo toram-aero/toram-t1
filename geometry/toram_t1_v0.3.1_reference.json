@@ -1,0 +1,217 @@
+{
+ "version": "0.3 W3_r1",
+ "S_ref": 112.0,
+ "b_ref": 35.0,
+ "AR_ref": 10.9375,
+ "taper_ref": 0.25,
+ "c_root_ref": 5.12,
+ "c_tip_ref": 1.28,
+ "MAC_ref": 3.5839999999999996,
+ "y_MAC": 7.0,
+ "x_LE_MAC": 17.97415360708499,
+ "x_c4_MAC": 18.87015360708499,
+ "sweep_LE_deg": 27.526939780620605,
+ "S_gross_actual": 124.6504800104347,
+ "y_kink": 6.475,
+ "moment_ref_point": [
+  18.87015360708499,
+  0.0,
+  0.0
+ ],
+ "HTP": {
+  "S": 22.728,
+  "span": 10.11315974362118,
+  "c_root": 3.329435306541952,
+  "c_tip": 1.165302357289683,
+  "mac": 2.4210338216706293,
+  "x_mac_c4": 36.53155303283476
+ },
+ "VTP": {
+  "S": 21.491,
+  "span": 6.044394097012537,
+  "c_root": 5.267445836176502,
+  "c_tip": 1.8436060426617755,
+  "mac": 3.8302785154419254,
+  "x_mac_c4": 35.286493840647815
+ },
+ "V_H": 1.0000007128618285,
+ "V_V": 0.09000091019374966,
+ "lH_over_L": 0.4360839364382659,
+ "lV_over_L": 0.40534173416204505,
+ "fuselage_fineness": 12.754086905038571,
+ "nose_ratio": 1.732036493276843,
+ "aft_ratio": 3.464072986553686,
+ "checks": {
+  "WB": {
+   "brep_valid": true,
+   "n_solids": 1,
+   "watertight": true,
+   "volume": 303.16,
+   "area": 578.1
+  },
+  "WBT": {
+   "brep_valid": true,
+   "n_solids": 1,
+   "watertight": true,
+   "volume": 312.14,
+   "area": 654.5
+  },
+  "WB_half": {
+   "brep_valid": true,
+   "n_solids": 1,
+   "watertight": true,
+   "volume": 151.71,
+   "area": 409.3
+  }
+ },
+ "params": {
+  "wing": {
+   "S_ref": 112.0,
+   "span": 35.0,
+   "taper_ref": 0.25,
+   "sweep_c4_deg": 25.0,
+   "x_le_root_ref": 14.326,
+   "z_root": -0.95,
+   "eta_kink": 0.37,
+   "dihedral_deg": 5.0,
+   "y_dihedral_start": 1.505,
+   "te_sweep_inboard_deg": 0.0,
+   "washout_zero_lift_deg": 3.0,
+   "sections": [
+    {
+     "name": "root",
+     "eta": 0.0,
+     "t": 0.15,
+     "k": 0.0,
+     "mix": 0.0,
+     "alpha0_deg": -0.0,
+     "i_zero_lift_deg": 4.15,
+     "twist_geo_deg": 4.15,
+     "y": 0.0,
+     "x_le": 14.326,
+     "chord": 7.0737
+    },
+    {
+     "name": "sob",
+     "eta": 0.086,
+     "t": 0.14,
+     "k": 0.0,
+     "mix": 0.0,
+     "alpha0_deg": -0.0,
+     "i_zero_lift_deg": 4.15,
+     "twist_geo_deg": 4.15,
+     "y": 1.505,
+     "x_le": 15.1104,
+     "chord": 6.2894
+    },
+    {
+     "name": "kink",
+     "eta": 0.37,
+     "t": 0.11,
+     "k": 0.6,
+     "mix": 0.5,
+     "kink": true,
+     "alpha0_deg": -2.449,
+     "i_zero_lift_deg": 3.218,
+     "twist_geo_deg": 0.769,
+     "y": 6.475,
+     "x_le": 17.7005,
+     "chord": 3.6992
+    },
+    {
+     "name": "inter",
+     "eta": 0.7,
+     "t": 0.105,
+     "k": 1.0,
+     "mix": 1.0,
+     "alpha0_deg": -4.082,
+     "i_zero_lift_deg": 2.135,
+     "twist_geo_deg": -1.947,
+     "y": 12.25,
+     "x_le": 20.7103,
+     "chord": 2.432
+    },
+    {
+     "name": "tip",
+     "eta": 1.0,
+     "t": 0.1,
+     "k": 1.0,
+     "mix": 1.0,
+     "alpha0_deg": -4.082,
+     "i_zero_lift_deg": 1.15,
+     "twist_geo_deg": -2.932,
+     "y": 17.5,
+     "x_le": 23.4464,
+     "chord": 1.28
+    }
+   ]
+  },
+  "fuselage": {
+   "length": 40.5,
+   "width": 3.01,
+   "height": 3.35,
+   "x_nose_end": 5.5,
+   "x_tail_start": 29.5,
+   "z_nose_tip": -0.35,
+   "z_tail_end": 0.95,
+   "tail_end_scale": 0.1
+  },
+  "htp": {
+   "S": 22.728,
+   "AR": 4.5,
+   "taper": 0.35,
+   "sweep_le_deg": 32.0,
+   "dihedral_deg": 4.0,
+   "airfoil": "naca0010",
+   "x_le_root": 34.6,
+   "z_root": 0.55
+  },
+  "vtp": {
+   "S": 21.491,
+   "AR": 1.7,
+   "taper": 0.35,
+   "sweep_le_deg": 40.0,
+   "airfoil": "naca0012",
+   "x_le_root": 32.2,
+   "z_root": 1.2
+  },
+  "belly_fairing": {
+   "stations_x": [
+    13.03,
+    14.53,
+    16.53,
+    19.03,
+    21.53,
+    23.53,
+    25.03
+   ],
+   "half_width": [
+    0.35,
+    1.2,
+    1.62,
+    1.75,
+    1.7,
+    1.35,
+    0.4
+   ],
+   "half_height": [
+    0.12,
+    0.55,
+    0.62,
+    0.52,
+    0.65,
+    0.53,
+    0.12
+   ],
+   "z_centre": [
+    -1.52,
+    -1.4,
+    -1.33,
+    -1.43,
+    -1.3,
+    -1.42,
+    -1.52
+   ]
+  }
+ }
+}

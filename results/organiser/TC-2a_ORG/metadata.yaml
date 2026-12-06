@@ -1,0 +1,21 @@
+# Organiser solution of the first TORAM-T1 paper (TRUBA, December 2026)
+case: TC-2a
+geometry_version: v0.3.1
+configuration: WB
+participant_id: ORG
+organisation: TORAM Aero organiser
+contact: ''
+consent_to_publish: true
+solver:
+  name: SU2
+  version: 8.1.0
+  equations: RANS
+  turbulence_model: Spalart-Allmaras (standard), fully turbulent
+  convective_scheme: Roe, MUSCL (first-order start), fixed CL
+grids:
+  generator: Gmsh 4.13.1 with workflow/ scripts of this repository
+  cells: 7.63M / 23.45M / 77.83M (full span)
+convergence:
+  criterion: change of CD < 0.5 counts over 1000 iterations, constant alpha
+  averaging: mean of the last 1000 iterations
+notes: sections are bin-averaged reduced data (see tools/export_organiser.py); skin friction and span loading to be added
