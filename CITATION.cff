@@ -8,8 +8,9 @@ repository-code: "https://github.com/toram-aero/toram-t1"
 authors:
   - family-names: Amiri
     given-names: Human
-    affiliation: "Sivas University of Science and Technology"
-    # orcid: "https://orcid.org/XXXX-XXXX-XXXX-XXXX"
+    affiliation: "Department of Aeronautical Engineering, Sivas University of Science and Technology"
+    orcid: "https://orcid.org/0000-0002-8374-5360"
+    email: human.amiri@sivas.edu.tr
 keywords: [reference configuration, benchmark, transport aircraft, CFD validation, wind tunnel, open data]
 # identifiers:
 #   - type: doi
