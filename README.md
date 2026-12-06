@@ -79,7 +79,12 @@ are not stored in the repository.
 * Only public, non-confidential inputs are used.
 * Cite the release (`CITATION.cff`, Zenodo DOI to be added) and the defining paper (in preparation).
 
+## Contact
+
+Human AMIRI (ORCID [0000-0002-8374-5360](https://orcid.org/0000-0002-8374-5360)), Department of Aeronautical
+Engineering, Sivas University of Science and Technology — human.amiri@sivas.edu.tr
+
 ## Acknowledgement
 
-The numerical calculations of the organiser solutions were performed at TÜBİTAK ULAKBİM, High Performance and Grid
-Computing Center (TRUBA resources).
+The numerical calculations reported in this repository were partially performed at TUBITAK ULAKBIM, High Performance
+and Grid Computing Center (TRUBA resources).
