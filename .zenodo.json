@@ -1,0 +1,17 @@
+{
+  "title": "TORAM-T1 v0.3.1: open reference configuration for transport aircraft (geometry, organiser solutions, templates and workflows)",
+  "upload_type": "dataset",
+  "description": "<p>TORAM-T1 is the first model of the TORAM Aero programme (Türkiye Open Reference Aircraft Model): an open reference configuration of a 120-seat single-aisle transport aircraft (cruise Mach 0.78, design lift coefficient 0.50 at FL350, span 35 m). This public-preview release (v0.3.1, not frozen) contains the wing–body and wing–body–tail geometry (STEP/STL) with reference quantities, benchmark test-case definitions, result templates (proposal v0.1), organiser solutions (ONERA M6 verification; Euler and RANS solutions on three grids each at the design point, including skin friction, span loading and convergence histories), the open-source Gmsh/SU2 workflow and the post-processing scripts of the defining paper.</p><p>Licences: geometry, data, figures and documents CC BY 4.0; source code MIT (see LICENSE and LICENSE-DATA.md in the archive). The numerical calculations were partially performed at TUBITAK ULAKBIM, High Performance and Grid Computing Center (TRUBA resources).</p>",
+  "creators": [
+    {
+      "name": "Amiri, Human",
+      "affiliation": "Department of Aeronautical Engineering, Sivas University of Science and Technology",
+      "orcid": "0000-0002-8374-5360"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["reference configuration", "benchmark", "transport aircraft", "CFD validation", "wind tunnel", "open data", "TORAM Aero", "TORAM-T1"],
+  "version": "0.3.1",
+  "language": "eng",
+  "notes": "Public preview, open for comments; v1.0 will be frozen after a Request-for-Comments period."
+}

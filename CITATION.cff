@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use TORAM-T1, please cite the geometry release and the defining paper."
 title: "TORAM-T1: open reference configuration for transport-aircraft aerodynamics (TORAM Aero)"
 version: "0.3.1"
-date-released: "2026-12-XX"   # to be set at release
+date-released: "2026-12-07"
 license: [MIT, CC-BY-4.0]
 repository-code: "https://github.com/toram-aero/toram-t1"
 authors:
@@ -12,6 +12,3 @@ authors:
     orcid: "https://orcid.org/0000-0002-8374-5360"
     email: human.amiri@sivas.edu.tr
 keywords: [reference configuration, benchmark, transport aircraft, CFD validation, wind tunnel, open data]
-# identifiers:
-#   - type: doi
-#     value: "10.5281/zenodo.XXXXXXX"   # assigned by Zenodo at release
