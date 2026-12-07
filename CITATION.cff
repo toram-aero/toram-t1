@@ -4,6 +4,11 @@ title: "TORAM-T1: open reference configuration for transport-aircraft aerodynami
 version: "0.3.1"
 date-released: "2026-12-07"
 license: [MIT, CC-BY-4.0]
+doi: "10.5281/zenodo.24917874"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24917873"
+    description: "Concept DOI (all versions)"
 repository-code: "https://github.com/toram-aero/toram-t1"
 authors:
   - family-names: Amiri
