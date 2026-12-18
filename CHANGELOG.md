@@ -3,6 +3,7 @@
 All versions v0.x are public previews open for comment; v1.0 will be frozen and never modified.
 
 ## v0.3.2 — 18 December 2026 (data package of the revised first paper; geometry identical to v0.3.1)
+- Zenodo DOI: 10.5281/zenodo.25392784 (all versions: 10.5281/zenodo.24917873).
 - Geometry, reference quantities, grids and solver configurations are unchanged from v0.3.1; this release adds the
   post-processing and reduced data behind the revised paper (span efficiency, drag breakdown, iterative convergence).
 - The weighted multi-criteria class selection (`docs/class_selection/`) is now supporting material only; the paper
