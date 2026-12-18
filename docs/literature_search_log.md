@@ -49,7 +49,7 @@ TR Dizin indexes title, abstract and keywords only; papers citing a benchmark on
 | yolcu uçağı rüzgar tüneli | 0 | — |
 | transport aircraft wind tunnel | 0 | — |
 
-Eight distinct theses (2006–2026) use the CRM, DLR-F6 or workshop geometries.
+Nine distinct theses (2006–2026) use the CRM, DLR-F6 or workshop geometries (948945 and 947361 appear under several strings).
 
 ## DergiPark
 
@@ -91,4 +91,4 @@ workshop cases.
 ## Result
 
 No publicly available reference transport configuration defined in Türkiye was found. At least 28 Scopus documents
-with Turkish affiliations and eight graduate theses rely on international benchmarks.
+with Turkish affiliations and nine graduate theses rely on international benchmarks.
