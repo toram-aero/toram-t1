@@ -2,6 +2,14 @@
 
 All versions v0.x are public previews open for comment; v1.0 will be frozen and never modified.
 
+## Unreleased
+- 18 Dec 2026: span efficiency from the computed span loading. `workflow/farfield/extract_euler_spanload.py` (run on
+  TRUBA, job 7245027) extracts the span loading of the Euler solutions including the fuselage strips
+  (`results/organiser/EUL_ORG/spanload_raw/`, medium and fine grids; CL from the fine-grid loading 0.497).
+  `postprocessing/euler/span_efficiency.py` (Fourier lifting-line analysis, planar wake) gives e = 0.93–0.95 for the
+  fine Euler loading (C_Di = 76.5–78.0 counts) and e = 0.93 for the fine RANS loading of TC-2a and TC-2b. The
+  Trefftz-plane value of 72.5 counts remains a lower bound; e ≈ 1.00 is only an upper bound and is no longer quoted.
+
 ## v0.3.1 — December 2026 (release accompanying the first paper)
 - 7 Dec 2026: RANS organiser data completed with `workflow/rans/extract_rans.py` (run on TRUBA): fine-grid C_f,x at
   the eight stations, span loading and convergence histories for TC-2a and TC-2b on all grids, y+ statistics and a

@@ -47,7 +47,7 @@ watertight; their volumes differ from the B-rep values by less than 0.6 %.
 
 | Case | Grids | C_D fine grid | C_D extrapolated | GCI (fine) |
 |---|---|---|---|---|
-| Euler (half model) | 1.58 / 5.16 / 17.19 M tetrahedra | near-field C_D not valid; Trefftz C_Di ≥ 72.5 counts | — | — |
+| Euler (half model) | 1.58 / 5.16 / 17.19 M tetrahedra | near-field C_D not valid; Trefftz C_Di ≥ 72.5 counts; span loading: e = 0.93–0.95, C_Di ≈ 76.5–78.0 counts | — | — |
 | TC-2a, Re = 5 × 10⁶, SA | 7.63 / 23.45 / 77.83 M cells | 298.1 counts | 285.7 counts | 5.2 % |
 | TC-2b, Re = 21.95 × 10⁶, SA | 8.73 / 27.56 / 90.42 M cells | 272.5 counts | 257.9 counts | 6.7 % |
 
