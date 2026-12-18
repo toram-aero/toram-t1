@@ -3,6 +3,9 @@
 All versions v0.x are public previews open for comment; v1.0 will be frozen and never modified.
 
 ## Unreleased
+- 18 Dec 2026: complementary OpenAlex search for national reference configurations (paper Section 3, Table 2):
+  `docs/literature_search/openalex_search.py`, raw records `openalex_results_2026-12-18.csv` (14 queries, 132 records,
+  118 distinct), screening added to `docs/literature_search_log.md`; no Turkish reference configuration found.
 - 18 Dec 2026: twist study of Section 6.7 archived (`results/organiser/twist_study_v03/`, SU2 configurations,
   histories, strip loadings, figures; scripts in `postprocessing/euler/twist_study_v03/`).
   `postprocessing/euler/twist_target_deviation.py` reproduces the RMS deviations of Table 7 (0.025 / 0.050 / 0.036)
