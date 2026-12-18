@@ -7,7 +7,7 @@ programme that defines reference configurations for computational and experiment
 **TORAM-T1** is its first model: a 120-seat, 2+2 single-aisle aircraft with a cruise Mach number of 0.78, a design lift
 coefficient of 0.50 at FL350 and a 35 m span.
 
-> **Status: v0.3.1 public preview — not frozen.** All test cases, templates and data formats in this repository are
+> **Status: v0.3.2 public preview (geometry v0.3.1) — not frozen.** All test cases, templates and data formats in this repository are
 > **proposals**. This release is only a starting point for a community-wide project: institutions, universities,
 > research teams, institutes and industry are invited to propose any change, addition or removal of measurements,
 > simulations and documentation (open an issue). After a Request-for-Comments period v1.0 will be frozen.

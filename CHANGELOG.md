@@ -2,7 +2,11 @@
 
 All versions v0.x are public previews open for comment; v1.0 will be frozen and never modified.
 
-## Unreleased
+## v0.3.2 — 18 December 2026 (data package of the revised first paper; geometry identical to v0.3.1)
+- Geometry, reference quantities, grids and solver configurations are unchanged from v0.3.1; this release adds the
+  post-processing and reduced data behind the revised paper (span efficiency, drag breakdown, iterative convergence).
+- The weighted multi-criteria class selection (`docs/class_selection/`) is now supporting material only; the paper
+  gives a qualitative rationale (Section 4).
 - 18 Dec 2026: iterative convergence of the RANS runs. `workflow/rans/convergence_stats.py` (full SU2 histories, all
   continuation jobs) gives `results/organiser/rans_iterative_convergence.csv`: over the last 1000 iterations the drag
   half-window means differ by at most 0.27 counts (max-min 0.70 counts), alpha is still adjusted by the fixed-lift
