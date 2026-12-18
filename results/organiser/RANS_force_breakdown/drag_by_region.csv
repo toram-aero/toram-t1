@@ -1,0 +1,11 @@
+# TORAM-T1 v0.3.1 WB RANS-SA (TC-2a, TC-2b), drag contributions [counts] of the FINAL ITERATE (the paper's tables give
+# means over the last 1000 iterations), from workflow/farfield/force_breakdown.py (TRUBA, 18 Dec 2026; full outputs and
+# spanwise data in /arf/home/<user>/toram/results/rans_forces/). Face integration reproduces the SU2 pressure/friction
+# breakdown within 0.3 counts. cdp_* = pressure drag by region, cdf_* = friction drag by region.
+case,grid,alpha_deg,cd_su2,cdp_su2,cdf_su2,cdp_wing_le_lt0.02,cdp_wing_0.02_0.10,cdp_wing_0.10_0.60,cdp_wing_0.60_1.00,cdp_body_nose,cdp_body_cabin_fwd,cdp_body_fairing_root,cdp_body_cabin_aft,cdp_body_tail_cone,cdf_wing,cdf_body
+TC-2a,coarse,1.171430,338.33,221.42,116.91,161.91,-120.92,12.68,89.80,10.78,1.70,61.16,1.12,3.20,56.28,60.93
+TC-2a,medium,1.100880,312.07,195.30,116.77,151.63,-131.26,6.05,96.93,8.90,1.61,57.99,1.05,2.41,56.30,60.70
+TC-2a,fine,1.118780,298.57,180.32,118.25,145.80,-137.37,6.34,96.52,7.82,1.64,56.60,1.07,1.89,55.85,62.54
+TC-2b,coarse,1.098910,317.29,220.89,96.40,167.60,-121.70,12.12,85.83,10.86,1.60,60.37,1.08,3.14,46.29,50.41
+TC-2b,medium,1.013800,287.75,192.03,95.72,154.98,-131.92,3.52,94.55,8.94,1.48,56.88,0.99,2.61,46.07,49.84
+TC-2b,fine,1.014450,272.74,176.84,95.90,148.17,-138.18,2.61,96.74,7.93,1.49,54.87,0.99,2.24,45.59,50.46

@@ -3,6 +3,11 @@
 All versions v0.x are public previews open for comment; v1.0 will be frozen and never modified.
 
 ## Unreleased
+- 18 Dec 2026: RANS drag breakdown. `workflow/farfield/force_breakdown.py` (Euler and RANS; integrates pressure and
+  skin friction of `surface_flow.vtu` face by face) applied to TC-2a and TC-2b on all grids
+  (`results/organiser/RANS_force_breakdown/drag_by_region.csv`, final iterates). The friction drag is grid-independent
+  within 1.5 counts; 81-82 % of the decrease of the drag from the coarse to the fine grid comes from the pressure drag
+  of the wing leading-edge region (x/c < 0.10), the region that also limits the Euler near-field drag.
 - 18 Dec 2026: diagnosis of the Euler near-field drag deficit. `workflow/farfield/euler_force_breakdown.py` integrates
   the surface pressure of `surface_flow.vtu` face by face (reproduces the SU2 coefficients exactly) and splits the drag
   by region (`results/organiser/EUL_ORG/force_breakdown/drag_by_region.csv`). The wing leading edge (x/c < 0.10)
