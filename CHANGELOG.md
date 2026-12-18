@@ -2,6 +2,12 @@
 
 All versions v0.x are public previews open for comment; v1.0 will be frozen and never modified.
 
+## Unreleased
+- 18 Dec 2026: twist study of Section 6.7 archived (`results/organiser/twist_study_v03/`, SU2 configurations,
+  histories, strip loadings, figures; scripts in `postprocessing/euler/twist_study_v03/`).
+  `postprocessing/euler/twist_target_deviation.py` reproduces the RMS deviations of Table 7 (0.025 / 0.050 / 0.036)
+  and gives 0.032 and 0.031 for the adopted twist on the medium and fine Euler grids of v0.3.1 (same sign pattern).
+
 ## v0.3.2 — 18 December 2026 (data package of the revised first paper; geometry identical to v0.3.1)
 - Zenodo DOI: 10.5281/zenodo.25392784 (all versions: 10.5281/zenodo.24917873).
 - Geometry, reference quantities, grids and solver configurations are unchanged from v0.3.1; this release adds the

@@ -1,0 +1,6 @@
+geometry,twist,grid,rms_dev,mean_dev_eta_lt_0.4,mean_dev_eta_gt_0.6
+v0.3,W3 (linear),0.82M (twist study),0.0254,0.0274,-0.0162
+v0.3,W4.5 (linear),0.82M (twist study),0.0505,0.0564,-0.0480
+v0.3,W3-K2 (piecewise),0.82M (twist study),0.0364,0.0359,-0.0161
+v0.3.1,"W3 (linear), adopted",5.16M (Euler medium),0.0320,0.0344,-0.0302
+v0.3.1,"W3 (linear), adopted",17.19M (Euler fine),0.0306,0.0376,-0.0245
