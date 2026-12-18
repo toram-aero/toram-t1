@@ -3,6 +3,11 @@
 All versions v0.x are public previews open for comment; v1.0 will be frozen and never modified.
 
 ## Unreleased
+- 18 Dec 2026: diagnosis of the Euler near-field drag deficit. `workflow/farfield/euler_force_breakdown.py` integrates
+  the surface pressure of `surface_flow.vtu` face by face (reproduces the SU2 coefficients exactly) and splits the drag
+  by region (`results/organiser/EUL_ORG/force_breakdown/drag_by_region.csv`). The wing leading edge (x/c < 0.10)
+  accounts for 22.2 of the 25.5 counts by which the near-field drag rises from the coarse to the fine grid and is not
+  yet resolved; the net axial force of the fuselage nose and tail cone tends to zero (-10.2, -5.1, -3.2 counts).
 - 18 Dec 2026: span efficiency from the computed span loading. `workflow/farfield/extract_euler_spanload.py` (run on
   TRUBA, job 7245027) extracts the span loading of the Euler solutions including the fuselage strips
   (`results/organiser/EUL_ORG/spanload_raw/`, medium and fine grids; CL from the fine-grid loading 0.497).
