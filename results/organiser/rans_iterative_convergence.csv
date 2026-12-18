@@ -1,0 +1,11 @@
+# TORAM-T1 v0.3.1 WB RANS-SA: iterative convergence over the last 1000 stage-2 iterations, from the full SU2 histories
+# (workflow/rans/convergence_stats.py on TRUBA, 18 Dec 2026; full output /arf/home/<user>/toram/results/rans_convergence/
+# convergence_stats.txt, SHA-256 be75ff42...). half_diff = mean of second half minus mean of first half of the window.
+# res_* = log10 rms density residual: start of stage 1, minimum, last value. alpha_last_change = iterations since alpha last changed.
+case,grid,stage2_iters,res_start,res_min,res_last,alpha_last_change,cd_mean_cnt,cd_halfdiff_cnt,cd_maxmin_cnt,cd_slope_cnt_per1000,alpha_maxmin_deg,cl_std,cmy_mean,cmy_halfdiff,cmy_maxmin,cmy_slope_per1000
+TC-2a,coarse,4015,-2.55,-6.13,-4.16,13,338.314,0.006,0.054,0.010,0.00033,0.000007,-0.081808,0.000008,0.000028,0.000016
+TC-2a,medium,4789,-2.97,-6.57,-6.09,227,311.903,0.113,0.377,0.268,0.00073,0.000063,-0.091925,-0.000389,0.000839,-0.000816
+TC-2a,fine,4628,-3.41,-6.87,-6.49,277,298.145,0.270,0.703,0.614,0.00239,0.000131,-0.091258,-0.000919,0.001891,-0.001899
+TC-2b,coarse,4773,-1.94,-5.71,-5.19,74,317.378,-0.047,0.166,-0.101,0.00027,0.000010,-0.085904,-0.000034,0.000082,-0.000069
+TC-2b,medium,9179,-2.37,-6.05,-5.64,179,287.728,0.059,0.253,0.126,0.00105,0.000037,-0.097496,-0.000155,0.000335,-0.000319
+TC-2b,fine,9172,-2.80,-6.42,-5.99,63,272.512,0.235,0.574,0.470,0.00225,0.000104,-0.100174,-0.000365,0.000683,-0.000714

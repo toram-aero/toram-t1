@@ -3,6 +3,11 @@
 All versions v0.x are public previews open for comment; v1.0 will be frozen and never modified.
 
 ## Unreleased
+- 18 Dec 2026: iterative convergence of the RANS runs. `workflow/rans/convergence_stats.py` (full SU2 histories, all
+  continuation jobs) gives `results/organiser/rans_iterative_convergence.csv`: over the last 1000 iterations the drag
+  half-window means differ by at most 0.27 counts (max-min 0.70 counts), alpha is still adjusted by the fixed-lift
+  controller (by at most 0.0024 deg), the density residual has fallen by 3.1-3.3 orders on the medium and fine grids,
+  and the pitching moment drifts by up to -0.0019 (fine TC-2a), i.e. an iterative uncertainty of about +-0.002.
 - 18 Dec 2026: RANS drag breakdown. `workflow/farfield/force_breakdown.py` (Euler and RANS; integrates pressure and
   skin friction of `surface_flow.vtu` face by face) applied to TC-2a and TC-2b on all grids
   (`results/organiser/RANS_force_breakdown/drag_by_region.csv`, final iterates). The friction drag is grid-independent
