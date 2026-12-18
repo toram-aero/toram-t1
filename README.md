@@ -28,6 +28,7 @@ coefficient of 0.50 at FL350 and a 35 m span.
 | `postprocessing/` | scripts and reduced data that reproduce the figures and numbers of the first paper |
 | `tools/` | `check_submission.py` (template checker), `gci.py` (grid convergence index), `export_organiser.py` |
 | `docs/` | figures, literature-search log, class-selection analysis (`class_selection/mcda_class_selection.py`) |
+| `GOVERNANCE.md` | programme rules: scope, versions and RFC process, organisation, data and licences, roadmap |
 
 ## Reference quantities
 
