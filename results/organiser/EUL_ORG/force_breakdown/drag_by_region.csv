@@ -1,0 +1,7 @@
+# TORAM-T1 v0.3.1 WB Euler (TC-2a conditions), near-field drag contributions [counts] by region, from
+# workflow/farfield/euler_force_breakdown.py (TRUBA, 18 Dec 2026; full outputs and spanwise data in
+# /arf/home/<user>/toram/results/euler_forces/). Face integration reproduces the SU2 coefficients exactly.
+grid,alpha_deg,wing_le_xc_lt_0.02,wing_xc_0.02_0.10,wing_xc_0.10_0.60,wing_xc_0.60_1.00,body_nose,body_cabin_fwd,body_fairing_root,body_cabin_aft,body_tail_cone,total_cd
+coarse,0.799229,68.30,-135.86,4.86,32.50,-2.91,1.15,44.32,0.90,-7.28,5.98
+medium,0.767729,84.07,-142.33,4.34,30.44,-0.46,1.12,45.27,0.87,-4.66,18.67
+fine,0.725864,100.98,-146.39,3.81,27.75,0.32,1.06,46.56,0.82,-3.48,31.43
