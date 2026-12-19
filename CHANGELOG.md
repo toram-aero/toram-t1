@@ -2,7 +2,9 @@
 
 All versions v0.x are public previews open for comment; v1.0 will be frozen and never modified.
 
-## Unreleased
+## v0.3.3 — 19 December 2026 (data package of the revised first paper; geometry identical to v0.3.1)
+- Adds the material of reviewer issues 7–9 to the archived package (entries below); geometry, reference quantities,
+  grids and solver configurations are unchanged from v0.3.1.
 - 18 Dec 2026: `GOVERNANCE.md` added (scope, versions, RFC process, organisation, data and licences, roadmap), collecting
   the rules summarised in the paper (Sections 1 and 9); no new rules.
 - 18 Dec 2026: complementary OpenAlex search for national reference configurations (paper Section 3, Table 2):
