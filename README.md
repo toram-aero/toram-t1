@@ -1,6 +1,6 @@
 # TORAM-T1 — open reference configuration for transport-aircraft aerodynamics
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25392784.svg)](https://doi.org/10.5281/zenodo.25392784)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25409391.svg)](https://doi.org/10.5281/zenodo.25409391)
 
 **TORAM Aero** (Türkiye Open Reference Aircraft Model / Türkiye Ortak Referans Araştırma Modeli) is an open-access
 programme that defines reference configurations for computational and experimental transport-aircraft aerodynamics.
@@ -80,7 +80,7 @@ are not stored in the repository.
 
 * Code: MIT (`LICENSE`). Geometry, data, figures and documents: CC BY 4.0 (`LICENSE-DATA.md`).
 * Only public, non-confidential inputs are used.
-* Cite the release: Amiri, H. (2026). TORAM-T1 v0.3.2 (geometry v0.3.1). Zenodo. https://doi.org/10.5281/zenodo.25392784
+* Cite the release: Amiri, H. (2026). TORAM-T1 v0.3.3 (geometry v0.3.1). Zenodo. https://doi.org/10.5281/zenodo.25409391
   (all versions: https://doi.org/10.5281/zenodo.24917873), and the defining paper (in preparation).
 
 ## Contact
