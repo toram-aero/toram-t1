@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use TORAM-T1, please cite the geometry release and the defining paper."
 title: "TORAM-T1: open reference configuration for transport-aircraft aerodynamics (TORAM Aero)"
-version: "0.3.2"
-date-released: "2026-12-18"
+version: "0.3.3"
+date-released: "2026-12-19"
 license: [MIT, CC-BY-4.0]
-doi: "10.5281/zenodo.25392784"
+doi: "10.5281/zenodo.24917873"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24917873"
