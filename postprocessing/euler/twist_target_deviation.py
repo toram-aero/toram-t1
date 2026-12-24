@@ -48,6 +48,19 @@ for grid, cells in (("medium", "5.16M"), ("fine", "17.19M")):
     load = np.array(ccn) * MAC / CAVG          # c_n c / MAC  ->  c_n c / c_avg
     rows.append(("v0.3.1", "W3 (linear), adopted", f"{cells} (Euler {grid})", *metrics(y, load)))
 
+# RANS fine grids (adopted twist, v0.3.1): pressure span loading c_n c / MAC at the same 44 stations
+# (eta = 0.11-0.97) as the Euler strips; coarse and medium RANS loadings carry strip-sampling noise
+# (results/organiser/README.md) and are not used.
+for case, cells in (("TC-2a", "77.83M (RANS fine, Re 5e6)"), ("TC-2b", "90.42M (RANS fine, Re 21.95e6)")):
+    y, ccn = [], []
+    with open(f"results/organiser/{case}_ORG/spanload.csv") as f:
+        for r in csv.DictReader(f):
+            if r["grid_level"] == "fine":
+                y.append(float(r["eta"]) * SEMI)
+                ccn.append(float(r["cl_c_over_cref"]))
+    load = np.array(ccn) * MAC / CAVG
+    rows.append(("v0.3.1", "W3 (linear), adopted", cells, *metrics(y, load)))
+
 with open("results/organiser/twist_study_v03/target_deviation.csv", "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["geometry", "twist", "grid", "rms_dev", "mean_dev_eta_lt_0.4", "mean_dev_eta_gt_0.6"])
