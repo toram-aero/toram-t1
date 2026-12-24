@@ -42,7 +42,7 @@ p = 101 325 Pa · (T/288.15)^5.2559, R = 287.053 J/(kg K), γ = 1.4, Sutherland 
 | Future | nacelle–pylon increment; low-speed case | WB vs WBNP (flow-through nacelle) at equal C_L; wind-tunnel conditions | ΔC_D, ΔC_L–α, C_p; low-speed polars |
 
 TC-2a uses the Reynolds number of the AIAA Drag Prediction Workshops to ease comparison with CRM results.
-Organiser solutions for TC-2a, TC-2b, an Euler solution at the design point and the ONERA M6 verification are in
+Organiser solutions for TC-2a, TC-2b, an Euler solution at the design point and the ONERA M6 validation are in
 `results/organiser/`. Participants are encouraged to compute TC-2 with their own grids **before** comparing.
 Because organiser solutions are published, TC-2 is **not a blind case**. The off-design case TC-3, for which no
 organiser solution is published, is proposed as the blind case of the opening workshop (TAPW-0).

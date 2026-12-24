@@ -22,9 +22,9 @@ coefficient of 0.50 at FL350 and a 35 m span.
 | `scripts/geometry/` | parametric geometry generator (CadQuery/OpenCASCADE), section definitions, STEP→STL export |
 | `testcases/` | benchmark test cases TC-0 … TC-3 with free-stream conditions (`TEST_CASES.md`) |
 | `templates/` | result templates, proposal v0.1 (`forces.csv`, `sections.csv`, `spanload.csv`, `history.csv`, `metadata.yaml`) |
-| `results/organiser/` | organiser solutions in the template format: ONERA M6 RANS verification, Euler and RANS (TC-2a, TC-2b) on three grids each, grid-convergence summary |
+| `results/organiser/` | organiser solutions in the template format: ONERA M6 RANS validation, Euler and RANS (TC-2a, TC-2b) on three grids each, grid-convergence summary |
 | `workflow/` | open-source CFD workflow: Euler and hybrid RANS grid generators (Gmsh), SU2 8.1.0 configuration generators, batch scripts for the TRUBA cluster, Trefftz-plane induced drag, flow-field slices |
-| `validation/onera_m6/` | Euler verification of the chain on the ONERA M6 wing |
+| `validation/onera_m6/` | Euler validation of the chain on the ONERA M6 wing |
 | `postprocessing/` | scripts and reduced data that reproduce the figures and numbers of the first paper |
 | `tools/` | `check_submission.py` (template checker), `gci.py` (grid convergence index), `export_organiser.py` |
 | `docs/` | figures, literature-search log, class-selection analysis (`class_selection/mcda_class_selection.py`) |
