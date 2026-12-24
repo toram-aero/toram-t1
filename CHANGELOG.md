@@ -8,6 +8,9 @@ All versions v0.x are public previews open for comment; v1.0 will be frozen and 
 - `postprocessing/euler/twist_target_deviation.py`: also evaluates the fine RANS span loadings of TC-2a and TC-2b; `results/organiser/twist_study_v03/target_deviation.csv` updated (RMS deviation 0.042 / 0.041, paper Section 6.7).
 - `postprocessing/rans_extract/drag_region_comparison.py`: region-wise comparison of RANS (TC-2a) and Euler surface pressure drag on the fine grids, with trailing-edge pressure and peak local Mach number at the eight stations; outputs `results/organiser/RANS_force_breakdown/rans_vs_euler_by_region.csv` and `rans_vs_euler_sections.csv` (paper, Section 7.6).
 
+### Changed
+- Wording: the ONERA M6 comparison with experiment is called validation (not verification) in README.md, postprocessing/README.md and testcases/TEST_CASES.md, as in the revised paper.
+
 ## v0.3.3 — 19 December 2026 (data package of the revised first paper; geometry identical to v0.3.1)
 - Zenodo DOI: 10.5281/zenodo.25409391 (all versions: 10.5281/zenodo.24917873).
 - Adds the material of reviewer issues 7–9 to the archived package (entries below); geometry, reference quantities,
