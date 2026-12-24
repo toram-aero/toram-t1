@@ -1,0 +1,9 @@
+region,rans_tc2a_fine,euler_fine,rans_minus_euler
+"wing leading edge, x/c < 0.10",8.43,-45.41,53.84
+"wing, 0.10 <= x/c < 0.60 (shock region)",6.34,3.81,2.53
+"wing, 0.60 <= x/c <= 1.00 (aft 40%)",96.52,27.75,68.77
+"body, nose",7.82,0.32,7.5
+"body, cabin fwd + aft",2.71,1.88,0.83
+"body, fairing and wing root",56.6,46.56,10.04
+"body, tail cone",1.89,-3.48,5.37
+total pressure drag,180.31,31.43,148.88
