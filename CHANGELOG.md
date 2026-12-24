@@ -2,6 +2,11 @@
 
 All versions v0.x are public previews open for comment; v1.0 will be frozen and never modified.
 
+## [Unreleased]
+
+### Added
+- `postprocessing/rans_extract/drag_region_comparison.py`: region-wise comparison of RANS (TC-2a) and Euler surface pressure drag on the fine grids, with trailing-edge pressure and peak local Mach number at the eight stations; outputs `results/organiser/RANS_force_breakdown/rans_vs_euler_by_region.csv` and `rans_vs_euler_sections.csv` (paper, Section 7.6).
+
 ## v0.3.3 — 19 December 2026 (data package of the revised first paper; geometry identical to v0.3.1)
 - Zenodo DOI: 10.5281/zenodo.25409391 (all versions: 10.5281/zenodo.24917873).
 - Adds the material of reviewer issues 7–9 to the archived package (entries below); geometry, reference quantities,
