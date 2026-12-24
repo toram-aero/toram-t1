@@ -4,3 +4,5 @@ v0.3,W4.5 (linear),0.82M (twist study),0.0505,0.0564,-0.0480
 v0.3,W3-K2 (piecewise),0.82M (twist study),0.0364,0.0359,-0.0161
 v0.3.1,"W3 (linear), adopted",5.16M (Euler medium),0.0320,0.0344,-0.0302
 v0.3.1,"W3 (linear), adopted",17.19M (Euler fine),0.0306,0.0376,-0.0245
+v0.3.1,"W3 (linear), adopted","77.83M (RANS fine, Re 5e6)",0.0425,0.0534,-0.0380
+v0.3.1,"W3 (linear), adopted","90.42M (RANS fine, Re 21.95e6)",0.0406,0.0499,-0.0368
