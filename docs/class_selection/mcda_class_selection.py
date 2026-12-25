@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""TORAM-T1 reference-class selection: weighted-sum MCDA and robustness checks (supporting analysis for paper Section 4; not tabulated in the paper).
-Scores 1-5 per criterion; weights fixed before scoring. Monte Carlo: 1e6 weight vectors (paper: 1e5 samples, 91.7 %; with 2e7 samples the share of class B is 91.68 %) uniform on the simplex
+"""TORAM-T1 reference-class selection: weighted-sum MCDA and robustness checks (supporting analysis for paper Section 4; not tabulated in the paper, which quotes the default-seed result: class B first for 91.6 % of the weight sets).
+Scores 1-5 per criterion; weights fixed before scoring. Monte Carlo: 1e6 weight vectors (default seed: class B first for 91.61 %; with 2e7 samples 91.68 %) uniform on the simplex
 (Dirichlet alpha = 1). Usage: python mcda_class_selection.py [seed]"""
 import sys, numpy as np
 crit = ["(1) relevance to Türkiye", "(2) gap among open benchmarks", "(3) use for national CFD/tunnel community",
