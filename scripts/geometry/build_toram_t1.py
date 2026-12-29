@@ -7,7 +7,8 @@ Changes vs v0.2 follow the source-based design review (foundation doc §43, Appe
  - inboard trailing edge unswept (0 deg, CRM-like)
  - nose shortened to 5.5 m (Kundu Table 4.4), fuselage length 40.5 m
  - wing position and tail areas from class-I weight & balance (wb_v03.py): OEW CG at 25 % MAC,
-   V_H = 1.00, V_V = 0.09 (Raymer Table 6.4)
+   V_H = 1.00, V_V = 0.09 (selected values; typical for jet transports 1.00 / 0.08, Scholz 2015
+   lecture notes Table 9.4 = paper ref. [30]; first taken from Raymer, not re-verified, D057)
 Usage: python3 build_toram_t1_v03.py <W_washout_deg> [<W_kink_deg>]
 """
 import json, math, sys, numpy as np

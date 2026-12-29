@@ -1,6 +1,7 @@
 """TORAM-T1 v0.3 Class-I weight & balance (Torenbeek wing-group/fuselage-group method).
-Group mass fractions of MTOW: Raymer 2nd ed. Ch.15 / Torenbeek Synthesis Ch.8 typical jet-transport values,
-scaled so OEW/MTOW = 0.585 (E195-E2 class anchor, D009). CG locations: Raymer Table 15.? rules of thumb."""
+Group mass fractions of MTOW: assumptions (typical jet-transport values, first taken from Raymer 2nd ed.
+Ch. 15 and Torenbeek Synthesis Ch. 8; not re-verified, D057), scaled so OEW/MTOW = 0.585 (assumption, D009/D056;
+the E195-E2 Airport Planning Manual gives no operating empty weight). CG locations: rules of thumb (assumptions)."""
 import math, json
 MTOW=61500.; L=40.5; xn,xt=5.5,29.5
 S,b,lam,sw4=112.,35.,0.25,25.
