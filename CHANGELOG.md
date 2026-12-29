@@ -2,6 +2,10 @@
 
 All versions v0.x are public previews open for comment; v1.0 will be frozen and never modified.
 
+## Unreleased
+
+- Comments only, no change to geometry or results (decisions D056, D057): `build_toram_t1.py`, `build_toram_t1_v03.py` and `wb_v03.py` no longer cite Raymer as the source of the tail volume coefficients and mass fractions. They now name the values as selected values or assumptions, give the typical jet-transport values of the paper's reference [30] (V_H 1.00, V_V 0.08), and state that the E195-E2 Airport Planning Manual gives no operating empty weight.
+
 ## v0.3.4 — 29 December 2026 (data package of the final first paper; geometry identical to v0.3.1)
 - Zenodo DOI: 10.5281/zenodo.25753020 (all versions: 10.5281/zenodo.24917873).
 - Geometry, reference quantities, grids and solver configurations of Section 7 are unchanged from v0.3.1; this release
