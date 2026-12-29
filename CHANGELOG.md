@@ -2,7 +2,10 @@
 
 All versions v0.x are public previews open for comment; v1.0 will be frozen and never modified.
 
-## [Unreleased]
+## v0.3.4 — 29 December 2026 (data package of the final first paper; geometry identical to v0.3.1)
+- Geometry, reference quantities, grids and solver configurations of Section 7 are unchanged from v0.3.1; this release
+  archives the material behind the final version of the defining paper (decisions D037–D054), above all the twist study
+  of Section 6.7 repeated on TRUBA with its reduced surface solutions, so that Table 7 and Figures 5–7 can be reproduced.
 
 ### Added
 - `scripts/geometry/build_toram_t1_v03.py`: the v0.3 geometry build script (previously only in the v0.3 package), used for the twist-study rerun; `postprocessing/euler/twist_study_v03/truba/`: the TRUBA job scripts of the rerun.

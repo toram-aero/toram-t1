@@ -7,7 +7,7 @@ programme that defines reference configurations for computational and experiment
 **TORAM-T1** is its first model: a 120-seat, 2+2 single-aisle aircraft with a cruise Mach number of 0.78, a design lift
 coefficient of 0.50 at FL350 and a 35 m span.
 
-> **Status: v0.3.3 public preview (geometry v0.3.1) — not frozen.** All test cases, templates and data formats in this repository are
+> **Status: v0.3.4 public preview (geometry v0.3.1) — not frozen.** All test cases, templates and data formats in this repository are
 > **proposals**. This release is only a starting point for a community-wide project: institutions, universities,
 > research teams, institutes and industry are invited to propose any change, addition or removal of measurements,
 > simulations and documentation (open an issue). After a Request-for-Comments period v1.0 will be frozen.
@@ -80,7 +80,7 @@ are not stored in the repository.
 
 * Code: MIT (`LICENSE`). Geometry, data, figures and documents: CC BY 4.0 (`LICENSE-DATA.md`).
 * Only public, non-confidential inputs are used.
-* Cite the release: Amiri, H. (2026). TORAM-T1 v0.3.3 (geometry v0.3.1). Zenodo. https://doi.org/10.5281/zenodo.25409391
+* Cite the release: Amiri, H. (2026). TORAM-T1 v0.3.4 (geometry v0.3.1). Zenodo. https://doi.org/10.5281/zenodo.24917873 (all versions; the DOI of each version is listed in CHANGELOG.md)
   (all versions: https://doi.org/10.5281/zenodo.24917873), and the defining paper (in preparation).
 
 ## Contact
