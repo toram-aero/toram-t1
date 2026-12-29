@@ -3,6 +3,7 @@
 All versions v0.x are public previews open for comment; v1.0 will be frozen and never modified.
 
 ## v0.3.4 — 29 December 2026 (data package of the final first paper; geometry identical to v0.3.1)
+- Zenodo DOI: 10.5281/zenodo.25753020 (all versions: 10.5281/zenodo.24917873).
 - Geometry, reference quantities, grids and solver configurations of Section 7 are unchanged from v0.3.1; this release
   archives the material behind the final version of the defining paper (decisions D037–D054), above all the twist study
   of Section 6.7 repeated on TRUBA with its reduced surface solutions, so that Table 7 and Figures 5–7 can be reproduced.

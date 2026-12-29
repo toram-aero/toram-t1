@@ -80,7 +80,7 @@ are not stored in the repository.
 
 * Code: MIT (`LICENSE`). Geometry, data, figures and documents: CC BY 4.0 (`LICENSE-DATA.md`).
 * Only public, non-confidential inputs are used.
-* Cite the release: Amiri, H. (2026). TORAM-T1 v0.3.4 (geometry v0.3.1). Zenodo. https://doi.org/10.5281/zenodo.24917873 (all versions; the DOI of each version is listed in CHANGELOG.md)
+* Cite the release: Amiri, H. (2026). TORAM-T1 v0.3.4 (geometry v0.3.1). Zenodo. https://doi.org/10.5281/zenodo.25753020 (all versions: https://doi.org/10.5281/zenodo.24917873)
   (all versions: https://doi.org/10.5281/zenodo.24917873), and the defining paper (in preparation).
 
 ## Contact
