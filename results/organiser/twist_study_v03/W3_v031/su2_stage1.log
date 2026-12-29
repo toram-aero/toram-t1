@@ -1,0 +1,703 @@
+
+-------------------------------------------------------------------------
+|    ___ _   _ ___                                                      |
+|   / __| | | |_  )   Release 8.1.0 "Harrier"                           |
+|   \__ \ |_| |/ /                                                      |
+|   |___/\___//___|   Suite (Computational Fluid Dynamics Code)         |
+|                                                                       |
+-------------------------------------------------------------------------
+| SU2 Project Website: https://su2code.github.io                        |
+|                                                                       |
+| The SU2 Project is maintained by the SU2 Foundation                   |
+| (http://su2foundation.org)                                            |
+-------------------------------------------------------------------------
+| Copyright 2012-2024, SU2 Contributors                                 |
+|                                                                       |
+| SU2 is free software; you can redistribute it and/or                  |
+| modify it under the terms of the GNU Lesser General Public            |
+| License as published by the Free Software Foundation; either          |
+| version 2.1 of the License, or (at your option) any later version.    |
+|                                                                       |
+| SU2 is distributed in the hope that it will be useful,                |
+| but WITHOUT ANY WARRANTY; without even the implied warranty of        |
+| MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      |
+| Lesser General Public License for more details.                       |
+|                                                                       |
+| You should have received a copy of the GNU Lesser General Public      |
+| License along with SU2. If not, see <http://www.gnu.org/licenses/>.   |
+-------------------------------------------------------------------------
+
+Parsing config file for zone 0
+
+----------------- Physical Case Definition ( Zone 0 ) -------------------
+Compressible Euler equations.
+Mach number: 0.78.
+Angle of attack (AoA): 0.67 deg, and angle of sideslip (AoS): 0 deg.
+Fixed CL mode, target value: 0.5.
+No restart solution, use the values at infinity (freestream).
+Non-Dimensional simulation (V=1.0, Rho=1.0, T=1.0 at the farfield).
+The reference area is 56 m^2.
+The semi-span will be computed using the max y(3D) value.
+The reference length is 3.584 m.
+Reference origin for moment evaluation is (18.87, 0, 0).
+Surface(s) where the force coefficients are evaluated: wall.
+
+Surface(s) plotted in the output file: wall.
+Input mesh file name: ../t1_W3r1.su2
+
+--------------- Space Numerical Integration ( Zone 0 ) ------------------
+Jameson-Schmidt-Turkel scheme (2nd order in space) for the flow inviscid terms.
+JST viscous coefficients (2nd & 4th): 0.5, 0.02.
+The method includes a grid stretching correction (p = 0.3).
+Gradient for upwind reconstruction: inverse-distance weighted Least-Squares.
+Gradient for viscous and source terms: inverse-distance weighted Least-Squares.
+
+--------------- Time Numerical Integration  ( Zone 0 ) ------------------
+Local time stepping (steady state simulation).
+Euler implicit method for the flow equations.
+FGMRES is used for solving the linear system.
+Using a ILU(0) preconditioning.
+Convergence criteria of the linear solver: 0.0001.
+Max number of linear iterations: 10.
+W Multigrid Cycle, with 2 multigrid levels.
+Damping factor for the residual restriction: 0.75.
+Damping factor for the correction prolongation: 0.75.
+CFL adaptation. Factor down: 0.5, factor up: 1.5,
+                lower limit: 5, upper limit: 100,
+                acceptable linear residual: 0.001.
++-------------------------------------------+
+|  MG Level| Presmooth|PostSmooth|CorrectSmo|
++-------------------------------------------+
+|         0|         1|         0|         0|
+|         1|         2|         0|         0|
+|         2|         3|         0|         0|
++-------------------------------------------+
+Courant-Friedrichs-Lewy number:       10
+
+------------------ Convergence Criteria  ( Zone 0 ) ---------------------
+Maximum number of solver subiterations: 3500.
+Begin convergence monitoring at iteration 25.
+Residual minimum value: 1e-9.
+Cauchy series min. value: 1e-10.
+Number of Cauchy elements: 100.
+Begin windowed time average at iteration 0.
+
+-------------------- Output Information ( Zone 0 ) ----------------------
+File writing frequency: 
++------------------------------------+
+|                     File| Frequency|
++------------------------------------+
+|                  RESTART|       100|
+|              SURFACE_CSV|       100|
+|         SURFACE_PARAVIEW|       100|
++------------------------------------+
+Writing the convergence history file every 1 inner iterations.
+Writing the screen convergence history every 25 inner iterations.
+The tabular file format is CSV (.csv).
+Convergence history file name: history.
+Forces breakdown file name: forces_breakdown.dat.
+Surface file name: surface_flow.
+Volume file name: flow.
+Restart file name: restart_flow.dat.
+
+------------- Config File Boundary Information ( Zone 0 ) ---------------
++-----------------------------------------------------------------------+
+|                        Marker Type|                        Marker Name|
++-----------------------------------------------------------------------+
+|                         Euler wall|                               wall|
++-----------------------------------------------------------------------+
+|                          Far-field|                           farfield|
++-----------------------------------------------------------------------+
+|                     Symmetry plane|                           symmetry|
++-----------------------------------------------------------------------+
+
+-------------------- Output Preprocessing ( Zone 0 ) --------------------
+
+WARNING: SURFACE_PRESSURE_DROP can only be computed for at least 2 surfaces (outlet, inlet, ...)
+
+Screen output fields: INNER_ITER, WALL_TIME, RMS_DENSITY, LIFT, DRAG, MOMENT_Y, AOA
+History output group(s): ITER, RMS_RES, AERO_COEFF, AOA
+Convergence field(s): RMS_DENSITY
+Warning: No (valid) fields chosen for time convergence monitoring. Time convergence monitoring inactive.
+Volume output fields: COORDINATES, SOLUTION, PRIMITIVE
+
+------------------- Geometry Preprocessing ( Zone 0 ) -------------------
+Three dimensional problem.
+182431 grid points before partitioning.
+843046 volume elements before partitioning.
+3 surface markers.
+136239 boundary elements in index 0 (Marker = wall).
+21555 boundary elements in index 1 (Marker = symmetry).
+6410 boundary elements in index 2 (Marker = farfield).
+Executing the partitioning functions.
+Building the graph adjacency structure.
+Calling ParMETIS... graph partitioning complete (102193 edge cuts).
+Distributing ParMETIS coloring.
+Rebalancing vertices.
+Rebalancing volume element connectivity.
+Rebalancing markers and surface elements.
+244973 vertices including ghost points. 
+998389 interior elements including halo cells. 
+998389 tetrahedra.
+Establishing MPI communication patterns.
+Setting point connectivity.
+Renumbering points (Reverse Cuthill McKee Ordering).
+Recomputing point connectivity.
+Setting element connectivity.
+Checking the numerical grid orientation.
+All volume elements are correctly oriented.
+There has been a re-orientation of 30810 TRIANGLE surface elements.
+Identifying edges and vertices.
+Setting the control volume structure.
+Volume of the computational grid: 1.25685e+08.
+Searching for the closest normal neighbors to the surfaces.
+Storing a mapping from global to local point index.
+Compute the surface curvature.
+Max K: 1717.79. Mean K: 46.8753. Standard deviation K: 64.9939.
+Checking for periodicity.
+Computing mesh quality statistics for the dual control volumes.
++--------------------------------------------------------------+
+|           Mesh Quality Metric|        Minimum|        Maximum|
++--------------------------------------------------------------+
+|    Orthogonality Angle (deg.)|        19.9468|        85.9279|
+|     CV Face Area Aspect Ratio|        1.22213|          33892|
+|           CV Sub-Volume Ratio|              1|         441876|
++--------------------------------------------------------------+
+Setting the multigrid structure.
+Finding max control volume width.
+Communicating number of neighbors.
+Semi-span length = 17.5 m.
+Wetted area = 287.44 m^2.
+Area projection in the x-plane = 11.4205 m^2, y-plane = 4.22112 m^2, z-plane = 106.704 m^2.
+Max. coordinate in the x-direction = 40.5 m, y-direction = 17.5 m, z-direction = 1.675 m.
+Min. coordinate in the x-direction = 0.05 m, y-direction = -2.24162e-15 m, z-direction = -1.95929 m.
+Computing wall distances.
+
+-------------------- Solver Preprocessing ( Zone 0 ) --------------------
+Inviscid flow: Computing density based on free-stream
+temperature and pressure using the ideal gas law.
+Force coefficients computed using free-stream values.
+
+-- Models:
++------------------------------------------------------------------------------+
+|          Viscosity Model|        Conductivity Model|              Fluid Model|
++------------------------------------------------------------------------------+
+|                        -|                         -|             STANDARD_AIR|
++------------------------------------------------------------------------------+
+-- Fluid properties:
++------------------------------------------------------------------------------+
+|                  Name|    Dim. value|    Ref. value|      Unit|Non-dim. value|
++------------------------------------------------------------------------------+
+|          Gas Constant|       287.058|       244.505|  N.m/kg.K|       1.17404|
+|      Spec. Heat Ratio|             -|             -|         -|           1.4|
++------------------------------------------------------------------------------+
+-- Initial and free-stream conditions:
++------------------------------------------------------------------------------+
+|                  Name|    Dim. value|    Ref. value|      Unit|Non-dim. value|
++------------------------------------------------------------------------------+
+|       Static Pressure|         23842|       20307.7|        Pa|       1.17404|
+|               Density|        0.3796|        0.3796|    kg/m^3|             1|
+|           Temperature|         218.8|         218.8|         K|             1|
+|          Total Energy|        183770|       53497.6|   m^2/s^2|        3.4351|
+|            Velocity-X|        231.28|       231.295|       m/s|      0.999932|
+|            Velocity-Y|             0|       231.295|       m/s|             0|
+|            Velocity-Z|       2.70464|       231.295|       m/s|     0.0116934|
+|    Velocity Magnitude|       231.295|       231.295|       m/s|             1|
++------------------------------------------------------------------------------+
+|           Mach Number|             -|             -|         -|          0.78|
++------------------------------------------------------------------------------+
+Initialize Jacobian structure (Euler). MG level: 0.
+
+------------------- Numerics Preprocessing ( Zone 0 ) -------------------
+
+----------------- Integration Preprocessing ( Zone 0 ) ------------------
+
+------------------- Iteration Preprocessing ( Zone 0 ) ------------------
+Euler/Navier-Stokes/RANS fluid iteration.
+
+------------------------------ Begin Solver -----------------------------
+
+Simulation Run using the Single-zone Driver
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|           0|  1.3345e-01|   -3.683111|    0.029591|    0.073355|    0.042370|    0.670000|
+|          25|  1.3655e+00|   -2.766557|    0.375730|   -0.003100|   -0.139570|    0.670000|
+|          50|  1.3693e+00|   -3.058028|    0.476897|   -0.005480|   -0.097650|    0.670000|
+|          75|  1.3950e+00|   -3.262808|    0.447642|    0.003883|   -0.127980|    0.670000|
+|         100|  1.4109e+00|   -3.457713|    0.497311|   -0.003645|   -0.116686|    0.670000|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+Writing Flow Meta-Data file: flow.meta
+|CSV file                           |surface_flow.csv                   |
+Writing Flow Meta-Data file: flow.meta
+|Paraview surface                   |surface_flow.vtu                   |
+Writing Flow Meta-Data file: flow.meta
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|         125|  1.3963e+00|   -3.593197|    0.469370|    0.002167|   -0.126656|    0.670000|
+|         150|  1.3921e+00|   -3.783603|    0.490374|   -0.003047|   -0.120143|    0.670000|
+|         175|  1.4035e+00|   -3.652104|    0.485744|   -0.000116|   -0.126663|    0.730165|
+|         200|  1.4206e+00|   -4.202160|    0.493228|   -0.000302|   -0.120432|    0.730165|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+Writing Flow Meta-Data file: flow.meta
+|CSV file                           |surface_flow.csv                   |
+Writing Flow Meta-Data file: flow.meta
+|Paraview surface                   |surface_flow.vtu                   |
+Writing Flow Meta-Data file: flow.meta
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|         225|  1.4776e+00|   -4.460736|    0.488312|   -0.000743|   -0.123584|    0.730165|
+|         250|  1.4744e+00|   -4.714614|    0.493238|   -0.000349|   -0.122540|    0.730165|
+|         275|  1.4541e+00|   -4.900267|    0.489341|   -0.000606|   -0.122341|    0.730165|
+|         300|  1.4731e+00|   -5.013004|    0.492209|   -0.000471|   -0.123238|    0.730165|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+Writing Flow Meta-Data file: flow.meta
+|CSV file                           |surface_flow.csv                   |
+Writing Flow Meta-Data file: flow.meta
+|Paraview surface                   |surface_flow.vtu                   |
+Writing Flow Meta-Data file: flow.meta
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|         325|  1.5107e+00|   -3.764606|    0.496858|    0.000176|   -0.123435|    0.778857|
+|         350|  1.4523e+00|   -4.666369|    0.498537|   -0.000374|   -0.122816|    0.778857|
+|         375|  1.4508e+00|   -5.093281|    0.497907|   -0.000055|   -0.122919|    0.778857|
+|         400|  1.4647e+00|   -5.272482|    0.498553|   -0.000213|   -0.122975|    0.778857|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+Writing Flow Meta-Data file: flow.meta
+|CSV file                           |surface_flow.csv                   |
+Writing Flow Meta-Data file: flow.meta
+|Paraview surface                   |surface_flow.vtu                   |
+Writing Flow Meta-Data file: flow.meta
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|         425|  1.4640e+00|   -5.434457|    0.498265|   -0.000144|   -0.122788|    0.778857|
+|         450|  1.4740e+00|   -5.598868|    0.498413|   -0.000154|   -0.122986|    0.778857|
+|         475|  1.4433e+00|   -4.482073|    0.499693|   -0.000066|   -0.123030|    0.788778|
+|         500|  1.4330e+00|   -5.406684|    0.499855|   -0.000099|   -0.122967|    0.788778|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+Writing Flow Meta-Data file: flow.meta
+|CSV file                           |surface_flow.csv                   |
+Writing Flow Meta-Data file: flow.meta
+|Paraview surface                   |surface_flow.vtu                   |
+Writing Flow Meta-Data file: flow.meta
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|         525|  1.4351e+00|   -5.888084|    0.499803|   -0.000072|   -0.122937|    0.788778|
+|         550|  1.4369e+00|   -6.140448|    0.499878|   -0.000099|   -0.122973|    0.788778|
+|         575|  1.4528e+00|   -6.279741|    0.499867|   -0.000078|   -0.122928|    0.788778|
+|         600|  1.4372e+00|   -6.417326|    0.499859|   -0.000093|   -0.122962|    0.788778|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+Writing Flow Meta-Data file: flow.meta
+|CSV file                           |surface_flow.csv                   |
+Writing Flow Meta-Data file: flow.meta
+|Paraview surface                   |surface_flow.vtu                   |
+Writing Flow Meta-Data file: flow.meta
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|         625|  1.4257e+00|   -5.487403|    0.499992|   -0.000074|   -0.122960|    0.789657|
+|         650|  1.4270e+00|   -6.393818|    0.499997|   -0.000080|   -0.122963|    0.789657|
+|         675|  1.4458e+00|   -6.871583|    0.499995|   -0.000081|   -0.122952|    0.789657|
+|         700|  1.4408e+00|   -7.102319|    0.499998|   -0.000078|   -0.122961|    0.789657|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+Writing Flow Meta-Data file: flow.meta
+|CSV file                           |surface_flow.csv                   |
+Writing Flow Meta-Data file: flow.meta
+|Paraview surface                   |surface_flow.vtu                   |
+Writing Flow Meta-Data file: flow.meta
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|         725|  1.4452e+00|   -7.132040|    0.500002|   -0.000081|   -0.122954|    0.789657|
+|         750|  1.4503e+00|   -7.183305|    0.499998|   -0.000079|   -0.122958|    0.789657|
+|         775|  1.4564e+00|   -7.071910|    0.500004|   -0.000080|   -0.122957|    0.789670|
+|         800|  1.4634e+00|   -7.399241|    0.500001|   -0.000080|   -0.122957|    0.789670|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+Writing Flow Meta-Data file: flow.meta
+|CSV file                           |surface_flow.csv                   |
+Writing Flow Meta-Data file: flow.meta
+|Paraview surface                   |surface_flow.vtu                   |
+Writing Flow Meta-Data file: flow.meta
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|         825|  1.4592e+00|   -7.532901|    0.500003|   -0.000080|   -0.122958|    0.789670|
+|         850|  1.4608e+00|   -7.693869|    0.500002|   -0.000080|   -0.122957|    0.789670|
+|         875|  1.4616e+00|   -7.899883|    0.500002|   -0.000080|   -0.122958|    0.789670|
+|         900|  1.4504e+00|   -8.072873|    0.500002|   -0.000080|   -0.122957|    0.789670|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+Writing Flow Meta-Data file: flow.meta
+|CSV file                           |surface_flow.csv                   |
+Writing Flow Meta-Data file: flow.meta
+|Paraview surface                   |surface_flow.vtu                   |
+Writing Flow Meta-Data file: flow.meta
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|         925|  1.4444e+00|   -7.253567|    0.500000|   -0.000080|   -0.122957|    0.789655|
+|         950|  1.4550e+00|   -8.087922|    0.500000|   -0.000080|   -0.122957|    0.789655|
+|         975|  1.4468e+00|   -8.399438|    0.500000|   -0.000080|   -0.122957|    0.789655|
+|        1000|  1.4379e+00|   -8.593507|    0.500000|   -0.000080|   -0.122957|    0.789655|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+Writing Flow Meta-Data file: flow.meta
+|CSV file                           |surface_flow.csv                   |
+Writing Flow Meta-Data file: flow.meta
+|Paraview surface                   |surface_flow.vtu                   |
+Writing Flow Meta-Data file: flow.meta
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|        1025|  1.4448e+00|   -8.789300|    0.500000|   -0.000080|   -0.122957|    0.789655|
+|        1048|  1.4489e+00|   -9.017232|    0.500000|   -0.000080|   -0.122957|    0.789655|
+|        1049|  1.4494e+00|   -9.028275|    0.500000|   -0.000080|   -0.122957|    0.789655|
++-----------------------------------------------------------------------+
+|Fixed CL Mode                           |Value                         |
++-----------------------------------------------------------------------+
+|Current CL                              |0.5                           |
+|Target CL                               |0.5                           |
+|Previous AOA                            |0.789655                      |
+|Changed AoA by                          |3.01075e-07                   |
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|        1050|  1.4491e+00|   -7.175321|    0.500000|   -0.000080|   -0.122957|    0.789655|
+|        1075|  1.4445e+00|   -8.980265|    0.500000|   -0.000080|   -0.122957|    0.789655|
+|        1076|  1.4442e+00|   -9.009044|    0.500000|   -0.000080|   -0.122957|    0.789655|
+|        1077|  1.4447e+00|   -9.057443|    0.500000|   -0.000080|   -0.122957|    0.789656|
++-----------------------------------------------------------------------+
+|Fixed CL Mode                           |Value                         |
++-----------------------------------------------------------------------+
+|Current CL                              |0.5                           |
+|Target CL                               |0.5                           |
+|Previous AOA                            |0.789655                      |
+|Changed AoA by                          |8.38468e-07                   |
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|        1100|  1.4455e+00|   -8.410046|    0.500000|   -0.000080|   -0.122957|    0.789656|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+Writing Flow Meta-Data file: flow.meta
+|CSV file                           |surface_flow.csv                   |
+Writing Flow Meta-Data file: flow.meta
+|Paraview surface                   |surface_flow.vtu                   |
+Writing Flow Meta-Data file: flow.meta
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|        1113|  1.4440e+00|   -9.005406|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1114|  1.4446e+00|   -9.049731|    0.500000|   -0.000080|   -0.122957|    0.789656|
++-----------------------------------------------------------------------+
+|Fixed CL Mode                           |Value                         |
++-----------------------------------------------------------------------+
+|Current CL                              |0.5                           |
+|Target CL                               |0.5                           |
+|Previous AOA                            |0.789656                      |
+|Changed AoA by                          |-1.80275e-07                  |
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|        1125|  1.4492e+00|   -8.401940|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1133|  1.4509e+00|   -9.010677|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1134|  1.4514e+00|   -9.087016|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1135|  1.4502e+00|   -9.124651|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1136|  1.4490e+00|   -9.184289|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1137|  1.4480e+00|   -9.220269|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1138|  1.4487e+00|   -9.241762|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1139|  1.4493e+00|   -9.291456|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1140|  1.4498e+00|   -9.295544|    0.500000|   -0.000080|   -0.122957|    0.789656|
++-----------------------------------------------------------------------+
+|Fixed CL Mode                           |Value                         |
++-----------------------------------------------------------------------+
+|Current CL                              |0.5                           |
+|Target CL                               |0.5                           |
+|Previous AOA                            |0.789656                      |
+|Changed AoA by                          |-2.81303e-07                  |
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|        1150|  1.4537e+00|   -8.149656|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1161|  1.4549e+00|   -9.035469|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1162|  1.4554e+00|   -9.107707|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1163|  1.4555e+00|   -9.155648|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1164|  1.4550e+00|   -9.188301|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1165|  1.4553e+00|   -9.249404|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1166|  1.4549e+00|   -9.275719|    0.500000|   -0.000080|   -0.122957|    0.789656|
++-----------------------------------------------------------------------+
+|Fixed CL Mode                           |Value                         |
++-----------------------------------------------------------------------+
+|Current CL                              |0.5                           |
+|Target CL                               |0.5                           |
+|Previous AOA                            |0.789656                      |
+|Changed AoA by                          |1.62889e-07                   |
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|        1175|  1.4581e+00|   -8.243697|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1185|  1.4624e+00|   -9.022292|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1186|  1.4630e+00|   -9.110003|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1187|  1.4622e+00|   -9.166745|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1188|  1.4610e+00|   -9.215539|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1189|  1.4598e+00|   -9.289634|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1190|  1.4587e+00|   -9.326306|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1191|  1.4576e+00|   -9.379657|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1192|  1.4564e+00|   -9.406677|    0.500000|   -0.000080|   -0.122957|    0.789656|
++-----------------------------------------------------------------------+
+|Fixed CL Mode                           |Value                         |
++-----------------------------------------------------------------------+
+|Current CL                              |0.5                           |
+|Target CL                               |0.5                           |
+|Previous AOA                            |0.789656                      |
+|Changed AoA by                          |-5.91009e-08                  |
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|        1200|  1.4545e+00|   -8.702144|    0.500000|   -0.000080|   -0.122957|    0.789656|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+Writing Flow Meta-Data file: flow.meta
+|CSV file                           |surface_flow.csv                   |
+Writing Flow Meta-Data file: flow.meta
+|Paraview surface                   |surface_flow.vtu                   |
+Writing Flow Meta-Data file: flow.meta
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|        1204|  1.4544e+00|   -9.052661|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1205|  1.4548e+00|   -9.190985|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1206|  1.4553e+00|   -9.253223|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1207|  1.4557e+00|   -9.266518|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1208|  1.4561e+00|   -9.326845|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1209|  1.4565e+00|   -9.360423|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1210|  1.4556e+00|   -9.451856|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1211|  1.4560e+00|   -9.517534|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1212|  1.4564e+00|   -9.561390|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1213|  1.4567e+00|   -9.635838|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1214|  1.4571e+00|   -9.686497|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1215|  1.4567e+00|   -9.728145|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1216|  1.4556e+00|   -9.786692|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1217|  1.4551e+00|   -9.818368|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1218|  1.4555e+00|   -9.835613|    0.500000|   -0.000080|   -0.122957|    0.789656|
++-----------------------------------------------------------------------+
+|Fixed CL Mode                           |Value                         |
++-----------------------------------------------------------------------+
+|Current CL                              |0.5                           |
+|Target CL                               |0.5                           |
+|Previous AOA                            |0.789656                      |
+|Changed AoA by                          |3.40857e-09                   |
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|        1219|  1.4545e+00|   -9.113170|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1220|  1.4548e+00|   -9.523850|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1221|  1.4553e+00|   -9.585096|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1222|  1.4558e+00|   -9.744876|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1223|  1.4565e+00|   -9.816173|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1224|  1.4569e+00|   -9.876560|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1225|  1.4571e+00|   -9.834574|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1226|  1.4570e+00|   -9.800235|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1227|  1.4575e+00|   -9.836700|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1228|  1.4567e+00|   -9.879262|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1229|  1.4571e+00|   -9.918119|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1230|  1.4576e+00|  -10.014692|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1231|  1.4579e+00|  -10.057353|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1232|  1.4582e+00|  -10.123570|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1233|  1.4587e+00|  -10.152807|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1234|  1.4585e+00|  -10.158967|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1235|  1.4574e+00|  -10.203467|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1236|  1.4575e+00|  -10.210940|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1237|  1.4579e+00|  -10.255610|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1238|  1.4583e+00|  -10.281434|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1239|  1.4587e+00|  -10.286524|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1240|  1.4580e+00|  -10.329806|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1241|  1.4584e+00|  -10.350459|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1242|  1.4578e+00|  -10.352734|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1243|  1.4582e+00|  -10.389093|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1244|  1.4586e+00|  -10.399649|    0.500000|   -0.000080|   -0.122957|    0.789656|
++-----------------------------------------------------------------------+
+|Fixed CL Mode                           |Value                         |
++-----------------------------------------------------------------------+
+|Current CL                              |0.5                           |
+|Target CL                               |0.5                           |
+|Previous AOA                            |0.789656                      |
+|Changed AoA by                          |5.77052e-09                   |
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|        1246|  1.4599e+00|   -9.241510|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1247|  1.4604e+00|   -9.403022|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1248|  1.4607e+00|   -9.509682|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1249|  1.4612e+00|   -9.686401|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1250|  1.4605e+00|   -9.734736|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1251|  1.4608e+00|   -9.686239|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1252|  1.4608e+00|   -9.686066|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1253|  1.4613e+00|   -9.697087|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1254|  1.4618e+00|   -9.765496|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1255|  1.4622e+00|   -9.832851|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1256|  1.4626e+00|   -9.982510|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1257|  1.4633e+00|  -10.110639|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1258|  1.4630e+00|  -10.181140|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1259|  1.4634e+00|  -10.238316|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1260|  1.4638e+00|  -10.257520|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1261|  1.4640e+00|  -10.263681|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1262|  1.4630e+00|  -10.337381|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1263|  1.4635e+00|  -10.365503|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1264|  1.4637e+00|  -10.434263|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1265|  1.4642e+00|  -10.471335|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1266|  1.4640e+00|  -10.488370|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1267|  1.4634e+00|  -10.540880|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1268|  1.4624e+00|  -10.572239|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1269|  1.4613e+00|  -10.583416|    0.500000|   -0.000080|   -0.122957|    0.789656|
+|        1270|  1.4603e+00|  -10.623774|    0.500000|   -0.000080|   -0.122957|    0.789656|
++-----------------------------------------------------------------------+
+|Fixed CL Mode                           |Value                         |
++-----------------------------------------------------------------------+
+|Current CL                              |0.5                           |
+|Target CL                               |0.5                           |
+|Previous AOA                            |0.789656                      |
+|Changed AoA by                          |2.55139e-09                   |
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|        1271|  1.4608e+00|   -9.247418|    0.500000|   -0.000080|   -0.122957|    0.789656|
++-----------------------------------------------------------------------+
+|      Convergence Field     |     Value    |   Criterion  |  Converged |
++-----------------------------------------------------------------------+
+|                    rms[Rho]|      -9.24742|          < -9|         Yes|
++-----------------------------------------------------------------------+
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+Writing Flow Meta-Data file: flow.meta
+|CSV file                           |surface_flow.csv                   |
+Writing Flow Meta-Data file: flow.meta
+|Paraview surface                   |surface_flow.vtu                   |
+Writing Flow Meta-Data file: flow.meta
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|        1272|  1.4611e+00|   -9.568643|    0.500000|   -0.000071|   -0.122957|    0.790656|
++-----------------------------------------------------------------------+
+|Fixed CL Mode                           |Value                         |
++-----------------------------------------------------------------------+
+|Current CL                              |0.5                           |
+|Target CL                               |0.5                           |
+|Previous AOA                            |0.789656                      |
+|Changed AoA by (Finite Difference step) |0.001                         |
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|    rms[Rho]|          CL|          CD|         CMy|         AoA|
++------------------------------------------------------------------------------------------+
+|        1275|  1.4617e+00|   -4.106419|    0.500000|   -0.000071|   -0.122957|    0.790656|
+|        1300|  1.4630e+00|   -5.732927|    0.500142|   -0.000069|   -0.122971|    0.790656|
+|        1325|  1.4634e+00|   -6.570804|    0.500147|   -0.000073|   -0.122960|    0.790656|
+|        1350|  1.4682e+00|   -7.244738|    0.500147|   -0.000072|   -0.122961|    0.790656|
+|        1375|  1.4549e+00|   -7.786604|    0.500151|   -0.000072|   -0.122959|    0.790656|
+|        1400|  1.4561e+00|   -8.162092|    0.500149|   -0.000072|   -0.122960|    0.790656|
+|        1425|  1.4575e+00|   -8.364683|    0.500151|   -0.000072|   -0.122960|    0.790656|
+|        1450|  1.4603e+00|   -8.494296|    0.500150|   -0.000072|   -0.122960|    0.790656|
+|        1475|  1.4593e+00|   -8.600732|    0.500150|   -0.000072|   -0.122961|    0.790656|
+|        1500|  1.4671e+00|   -8.693016|    0.500150|   -0.000072|   -0.122960|    0.790656|
+|        1525|  1.4709e+00|   -8.803121|    0.500150|   -0.000072|   -0.122961|    0.790656|
+|        1550|  1.4729e+00|   -8.883045|    0.500150|   -0.000072|   -0.122960|    0.790656|
+|        1564|  1.4693e+00|   -9.001432|    0.500150|   -0.000072|   -0.122960|    0.790656|
+|        1565|  1.4695e+00|   -9.000110|    0.500150|   -0.000081|   -0.122960|    0.789656|
++-----------------------------------------------------------------------+
+|Fixed CL Mode (Finite Difference)       |Value                         |
++-----------------------------------------------------------------------+
+|Delta CL / Delta AoA                    |0.150006                      |
+|Delta CD / Delta CL                     |0.0505015                     |
+|Delta CMx / Delta CL                    |2.00738                       |
+|Delta CMy / Delta CL                    |-0.021528                     |
+|Delta CMz / Delta CL                    |0.025077                      |
++-----------------------------------------------------------------------+
+Writing Flow Meta-Data file: flow.meta
+
+----------------------------- Solver Exit -------------------------------
+All convergence criteria satisfied.
++-----------------------------------------------------------------------+
+|      Convergence Field     |     Value    |   Criterion  |  Converged |
++-----------------------------------------------------------------------+
+|                    rms[Rho]|      -9.00011|          < -9|         Yes|
++-----------------------------------------------------------------------+
+-------------------------------------------------------------------------
+
+--------------------------- Finalizing Solver ---------------------------
+Deleted CNumerics container.
+Deleted CIntegration container.
+Deleted CSolver container.
+Deleted CIteration container.
+Deleted CInterface container.
+Deleted CGeometry container.
+Deleted CFreeFormDefBox class.
+Deleted CSurfaceMovement class.
+Deleted CVolumetricMovement class.
+Deleted CConfig container.
+Deleted nInst container.
+Deleted COutput class.
+-------------------------------------------------------------------------
+
+------------------------- Exit Success (SU2_CFD) ------------------------
+

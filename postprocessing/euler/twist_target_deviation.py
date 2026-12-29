@@ -33,10 +33,13 @@ def metrics(y, load):
 
 
 rows = []
-res = json.load(open("results/organiser/twist_study_v03/T1_v03_euler_results.json"))
-for name, v in res.items():
-    y = np.array(v["y"])
-    rows.append(("v0.3", name, "0.82M (twist study)", *metrics(y, np.array(v["cnc"]) / CAVG)))
+# Twist study as repeated on TRUBA (D053, 28 Dec 2026): these values are those of Table 7.
+TS = "results/organiser/twist_study_v03/"
+for path, geo, label in ((TS + "T1_v03_euler_results.json", "v0.3", "0.83M (twist study, TRUBA rerun)"),
+                         (TS + "W3_v031/euler_results.json", "v0.3.1", "0.84M (twist study, TRUBA rerun)"),
+                         (TS + "first_run_2026-12-03/T1_v03_euler_results.json", "v0.3", "0.82M (first run, 1-3 Dec, superseded)")):
+    for name, v in json.load(open(path)).items():
+        rows.append((geo, name, label, *metrics(np.array(v["y"]), np.array(v["cnc"]) / CAVG)))
 
 for grid, cells in (("medium", "5.16M"), ("fine", "17.19M")):
     y, ccn = [], []

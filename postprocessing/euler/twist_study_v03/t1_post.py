@@ -32,7 +32,7 @@ for d, lab in runs:
     for y in ys:
         r = sect_cn(p, t, cp, y); ll.append(r[0] if r else np.nan)
     ll = np.array(ll)
-    ax1.plot(ys/(b/2), ll/(0.5*cavg) if False else ll/cavg, '-o', ms=2, label=f"{lab}: α={last['AoA']:.2f}°, CD={last['CD']*1e4:.0f} cts")
+    ax1.plot(ys/(b/2), ll/(0.5*cavg) if False else ll/cavg, '-o', ms=2, label=f"{lab}: α={last['AoA']:.2f}°")
     cl_int = 2*np.trapezoid(np.nan_to_num(ll), ys)/S
     res[lab] = dict(CL_from_strips_exposed=float(cl_int), AoA=float(last['AoA']), CL=float(last['CL']), CD=float(last['CD']), CMy=float(last['CMy']),
                     rms_rho=float(last['rms[Rho]']), iters=int(last['Inner_Iter']), y=ys.tolist(), cnc=ll.tolist())
@@ -44,6 +44,8 @@ for d, lab in runs:
 # elliptic reference: total CL 0.5 with same integral over exposed span
 yy = np.linspace(0, b/2, 200); ell = 4*0.5*S/(np.pi*b)*np.sqrt(1-(yy/(b/2))**2)/cavg
 ax1.plot(yy/(b/2), ell, 'k:', label='elliptic (CL 0.5)')
+eta_t = yy/(b/2); tgt = (0.8*4/np.pi*np.sqrt(np.clip(1-eta_t**2, 0, None)) + 0.2*2*(1-eta_t))*0.5*S/b/cavg   # TLAR v0.2 target, as in twist_target_deviation.py
+ax1.plot(eta_t, tgt, 'k--', lw=1, label='v0.2 target: 0.8 elliptic + 0.2 triangular')
 ax1.set_xlabel('η = 2y/b'); ax1.set_ylabel('c_n·c / c_avg'); ax1.grid(alpha=.3); ax1.legend(fontsize=8)
 ax1.set_title('TORAM-T1 v0.3 WB, Euler, M 0.78, CL 0.50: span loading'); fig1.tight_layout(); fig1.savefig('T1_v03_spanload.png', dpi=110)
 axs[0].legend(fontsize=8); fig2.suptitle('TORAM-T1 v0.3 WB, SU2 Euler, M 0.78, CL 0.50 (solid upper, dashed lower)'); fig2.tight_layout(); fig2.savefig('T1_v03_cp.png', dpi=110)
