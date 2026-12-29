@@ -33,7 +33,7 @@ be redrawn with the correct sonic line. Their configurations, histories and resu
 - **Post-processing:** `t1_post.py` (strip loading and Cp at six stations, Figures 5–6), `t1_isobars.py` (Figure 7,
   sonic line at the isentropic Cp* = −0.494 for M = 0.78) and `postprocessing/euler/twist_target_deviation.py`
   (RMS deviation from the target, Table 7). Run from this folder, e.g.
-  `PYTHONPATH=../../../postprocessing/euler/twist_study_v03 python ../../../postprocessing/euler/twist_study_v03/t1_post.py "t1W3:W3 (linear)" "t1W45:W4.5 (linear)" "t1W3K2:W3-K2 (piecewise)"`.
+  `PYTHONPATH=../../../postprocessing/euler/twist_study_v03 python ../../../postprocessing/euler/twist_study_v03/t1_post.py "t1W3:Linear 3° (adopted)" "t1W45:Linear 4.5°" "t1W3K2:Piecewise (2° to kink)"`.
 
 ## Files in each case folder
 
