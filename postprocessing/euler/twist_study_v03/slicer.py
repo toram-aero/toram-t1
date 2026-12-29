@@ -5,7 +5,10 @@ def load(rundir, mesh=None):
         mesh = [l.split('=')[1].strip() for l in open(rundir + '/run.cfg') if l.startswith('MESH_FILENAME')][0]
         if not mesh.startswith('/'): mesh = rundir + '/' + mesh
     tri = []; inwall = False; n = 0
-    with open(mesh) as f:
+    import os, lzma
+    if not os.path.exists(mesh) and os.path.exists(rundir + '/wall.su2.xz'): mesh = rundir + '/wall.su2.xz'   # reduced archive (D053)
+    opener = lzma.open if mesh.endswith('.xz') else open
+    with opener(mesh, 'rt') as f:
         for line in f:
             if line.startswith('MARKER_TAG'): inwall = line.split('=')[1].strip() == 'wall'; continue
             if inwall:
@@ -15,7 +18,10 @@ def load(rundir, mesh=None):
                 if len(p) == 4 and p[0] == '5': tri.append([int(p[1]), int(p[2]), int(p[3])])
                 else: inwall = False
     tri = np.array(tri)
-    s = pd.read_csv(rundir + '/surface_flow.csv'); s.columns = [c.strip().strip('"') for c in s.columns]
+    if os.path.exists(rundir + '/surface_flow.csv'):
+        s = pd.read_csv(rundir + '/surface_flow.csv'); s.columns = [c.strip().strip('"') for c in s.columns]
+    else:   # reduced archive: PointID, x, y, z, Cp, Mach (6 significant digits), see results/organiser/twist_study_v03/README.md
+        s = pd.read_csv(rundir + '/surface_cp.csv.xz').rename(columns={'Cp': 'Pressure_Coefficient'})
     ids = s['PointID'].values; idx = {g: i for i, g in enumerate(ids)}
     loc = np.vectorize(idx.get)(tri)
     return s[['x', 'y', 'z']].values, loc, s['Pressure_Coefficient'].values

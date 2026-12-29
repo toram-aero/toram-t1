@@ -1,0 +1,4 @@
+Loading apps/gmsh/4.13.1
+  Loading requirement: comp/python/miniconda3
+surfaces wall/sym/far 11 1 5
+tets 833889 surface tris 159116
